@@ -1,0 +1,109 @@
+{
+ "overrides": {
+  "KERNEL@big:E7": {
+   "factor": 1.0089534314126876,
+   "sd_log": 0.5,
+   "why": "laptop E7@7156 row (n 1)"
+  },
+  "KERNEL@big:E4": {
+   "factor": 0.5914554597936446,
+   "sd_log": 0.5,
+   "why": "E7 laptop x L4 ratio E4 / E7 (r27 S2 cost table); no laptop row"
+  }
+ },
+ "note": "r32 keyed cost table: factor x base law (r27_anytime.make_cost). Fit on logged laptop walls (R28-C confirm clean + R30-G loaded). Back-off to the family pool when n < MIN_N.",
+ "min_n": 3,
+ "sd_floor": 0.1,
+ "table": {
+  "KERNEL:*": {
+   "factor": 0.7778393750816589,
+   "sd_log": 0.27795928122721547,
+   "n": 172
+  },
+  "ADDITIVE:*": {
+   "factor": 0.309210283132282,
+   "sd_log": 0.5017023046488294,
+   "n": 24
+  },
+  "LINEAR:*": {
+   "factor": 0.6087840018381779,
+   "sd_log": 0.28044243674902175,
+   "n": 43
+  },
+  "PIECEWISE_SHARED:*": {
+   "factor": 0.8865002933030146,
+   "sd_log": 0.20662800056324876,
+   "n": 78
+  },
+  "PIECEWISE_OWN:*": {
+   "factor": 1.5956888037357566,
+   "sd_log": 0.19306520394955304,
+   "n": 4
+  },
+  "PIECEWISE_FEATURE:*": {
+   "factor": 0.6064889691192124,
+   "sd_log": 0.22303974774073487,
+   "n": 32
+  },
+  "KERNEL@1024": {
+   "factor": 0.5539856732788327,
+   "sd_log": 0.11909198962544165,
+   "n": 48
+  },
+  "KERNEL@2048": {
+   "factor": 0.8364811279730288,
+   "sd_log": 0.14938340819793533,
+   "n": 95
+  },
+  "KERNEL@4096": {
+   "factor": 1.0775220085616641,
+   "sd_log": 0.2256990274190972,
+   "n": 28
+  },
+  "KERNEL@big:E7": {
+   "factor": 1.0089534314126876,
+   "sd_log": 0.5,
+   "n": 1
+  },
+  "ADDITIVE": {
+   "factor": 0.309210283132282,
+   "sd_log": 0.5017023046488294,
+   "n": 24
+  },
+  "LINEAR": {
+   "factor": 0.6087840018381779,
+   "sd_log": 0.28044243674902175,
+   "n": 43
+  },
+  "PIECEWISE_SHARED@1024": {
+   "factor": 0.7902843820805808,
+   "sd_log": 0.24773561543112813,
+   "n": 7
+  },
+  "PIECEWISE_SHARED@2048": {
+   "factor": 0.8965988071259454,
+   "sd_log": 0.2006340762303381,
+   "n": 71
+  },
+  "PIECEWISE_OWN": {
+   "factor": 1.5956888037357566,
+   "sd_log": 0.19306520394955304,
+   "n": 4
+  },
+  "PIECEWISE_FEATURE@1024": {
+   "factor": 0.45797659914795263,
+   "sd_log": 0.12181580578642189,
+   "n": 9
+  },
+  "PIECEWISE_FEATURE@2048": {
+   "factor": 0.6769460544995004,
+   "sd_log": 0.14071769841146825,
+   "n": 23
+  }
+ },
+ "sources": [
+  "<HAR_ROOT>\\runs\\logs\\r28\\C\\confirm\\runs\\*",
+  "<HAR_ROOT>\\runs\\logs\\r30\\G\\runs\\*",
+  "<HAR_ROOT>\\runs\\logs\\r30\\G\\physio_d1\\runs\\*"
+ ]
+}

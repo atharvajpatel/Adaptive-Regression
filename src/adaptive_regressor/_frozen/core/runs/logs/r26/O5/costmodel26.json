@@ -1,0 +1,464 @@
+{
+ "families": {
+  "KERNEL": {
+   "factor": 0.9772241508785443,
+   "sd_log": 0.7429921516243431,
+   "n": 67,
+   "n_r26": 67,
+   "pooled_with_old": false,
+   "factor_pre_p0": 1.1878618204944953,
+   "ratio_q10_q50_q90_r26": [
+    0.508,
+    0.977,
+    2.147
+   ],
+   "by_source": {
+    "O2/dedicated_gpu": {
+     "n": 55,
+     "factor": 0.953
+    },
+    "O5/smoke": {
+     "n": 12,
+     "factor": 1.022
+    }
+   },
+   "source": "P0 refit on r26 measured timings"
+  },
+  "LINEAR": {
+   "factor": 0.18402298822087604,
+   "sd_log": 1.0123060572639806,
+   "n": 27,
+   "n_r26": 27,
+   "pooled_with_old": false,
+   "factor_pre_p0": 1.2882846153437795,
+   "ratio_q10_q50_q90_r26": [
+    0.115,
+    0.184,
+    0.47
+   ],
+   "by_source": {
+    "O3/fits": {
+     "n": 22,
+     "factor": 0.235
+    },
+    "O5/smoke": {
+     "n": 5,
+     "factor": 0.096
+    }
+   },
+   "source": "P0 refit on r26 measured timings"
+  },
+  "PAIRWISE": {
+   "factor": 1.1265614643346573,
+   "sd_log": 1.1443061659479814,
+   "n": 20,
+   "n_r26": 1,
+   "pooled_with_old": true,
+   "factor_pre_p0": 1.1593883261468607,
+   "ratio_q10_q50_q90_r26": [
+    0.151,
+    0.151,
+    0.151
+   ],
+   "by_source": {
+    "O5/smoke": {
+     "n": 1,
+     "factor": 0.151
+    }
+   },
+   "source": "P0 refit on r26 measured timings pooled with the pre-P0 rows (< 5 r26 rows)"
+  },
+  "ADDITIVE": {
+   "factor": 0.7178846265403661,
+   "sd_log": 1.014149459107844,
+   "n": 31,
+   "n_r26": 4,
+   "pooled_with_old": true,
+   "factor_pre_p0": 0.8077227301332983,
+   "ratio_q10_q50_q90_r26": [
+    0.107,
+    0.232,
+    0.39
+   ],
+   "by_source": {
+    "O5/smoke": {
+     "n": 4,
+     "factor": 0.232
+    }
+   },
+   "source": "P0 refit on r26 measured timings pooled with the pre-P0 rows (< 5 r26 rows)"
+  },
+  "HAL": {
+   "factor": 0.2635873604000787,
+   "sd_log": 0.717379873373425,
+   "n": 13,
+   "n_r26": 4,
+   "pooled_with_old": true,
+   "factor_pre_p0": 0.34951070459071376,
+   "ratio_q10_q50_q90_r26": [
+    0.058,
+    0.112,
+    0.243
+   ],
+   "by_source": {
+    "O5/smoke": {
+     "n": 4,
+     "factor": 0.112
+    }
+   },
+   "source": "P0 refit on r26 measured timings pooled with the pre-P0 rows (< 5 r26 rows)"
+  }
+ },
+ "l4": {
+  "LINEAR": {
+   "factor_vs_laptop_law": 0.6494713004421604,
+   "sd_log": 0.3074863036178775,
+   "n": 3
+  },
+  "ADDITIVE": {
+   "factor_vs_laptop_law": 0.2783852780812003,
+   "sd_log": 0.3,
+   "n": 3
+  },
+  "HAL": {
+   "factor_vs_laptop_law": 2.20393935062836,
+   "sd_log": 0.6997699499570685,
+   "n": 6
+  },
+  "KERNEL": {
+   "factor_vs_laptop_law": 0.4613731009725374,
+   "sd_log": 0.7502154338777226,
+   "n": 9
+  },
+  "PAIRWISE": {
+   "factor_vs_laptop_law": 0.19226018812205936,
+   "sd_log": 1.0,
+   "n": 2
+  }
+ },
+ "validation": {
+  "r26_smoke": [
+   {
+    "run": "air_fast",
+    "task": "airfoil_self_noise",
+    "aid": "E1",
+    "family": "LINEAR",
+    "seconds": 2.998,
+    "t_fit": 0.401,
+    "law": 3.12,
+    "ratio": 0.96
+   },
+   {
+    "run": "air_fast",
+    "task": "airfoil_self_noise",
+    "aid": "E5@668",
+    "family": "KERNEL",
+    "seconds": 16.749,
+    "t_fit": 11.332,
+    "law": 15.82,
+    "ratio": 1.058
+   },
+   {
+    "run": "air_fast",
+    "task": "airfoil_self_noise",
+    "aid": "E4@668",
+    "family": "KERNEL",
+    "seconds": 17.03,
+    "t_fit": 11.156,
+    "law": 15.96,
+    "ratio": 1.067
+   },
+   {
+    "run": "air_fast",
+    "task": "airfoil_self_noise",
+    "aid": "E7@668",
+    "family": "KERNEL",
+    "seconds": 12.194,
+    "t_fit": 6.828,
+    "law": 17.25,
+    "ratio": 0.707
+   },
+   {
+    "run": "air_fast",
+    "task": "airfoil_self_noise",
+    "aid": "E6@668",
+    "family": "KERNEL",
+    "seconds": 13.082,
+    "t_fit": 7.69,
+    "law": 18.5,
+    "ratio": 0.707
+   },
+   {
+    "run": "air_fast",
+    "task": "airfoil_self_noise",
+    "aid": "E2",
+    "family": "ADDITIVE",
+    "seconds": 7.623,
+    "t_fit": 4.081,
+    "law": 10.29,
+    "ratio": 0.741
+   },
+   {
+    "run": "air_full2",
+    "task": "airfoil_self_noise",
+    "aid": "E1",
+    "family": "LINEAR",
+    "seconds": 2.748,
+    "t_fit": 0.339,
+    "law": 3.12,
+    "ratio": 0.88
+   },
+   {
+    "run": "air_full2",
+    "task": "airfoil_self_noise",
+    "aid": "E5@668",
+    "family": "KERNEL",
+    "seconds": 15.984,
+    "t_fit": 10.578,
+    "law": 15.82,
+    "ratio": 1.01
+   },
+   {
+    "run": "air_full2",
+    "task": "airfoil_self_noise",
+    "aid": "E4@668",
+    "family": "KERNEL",
+    "seconds": 15.62,
+    "t_fit": 10.32,
+    "law": 15.96,
+    "ratio": 0.979
+   },
+   {
+    "run": "air_full2",
+    "task": "airfoil_self_noise",
+    "aid": "E7@668",
+    "family": "KERNEL",
+    "seconds": 11.744,
+    "t_fit": 6.343,
+    "law": 17.25,
+    "ratio": 0.681
+   },
+   {
+    "run": "air_full2",
+    "task": "airfoil_self_noise",
+    "aid": "E6@668",
+    "family": "KERNEL",
+    "seconds": 10.715,
+    "t_fit": 5.504,
+    "law": 18.5,
+    "ratio": 0.579
+   },
+   {
+    "run": "air_full2",
+    "task": "airfoil_self_noise",
+    "aid": "E2",
+    "family": "ADDITIVE",
+    "seconds": 7.077,
+    "t_fit": 3.679,
+    "law": 10.29,
+    "ratio": 0.688
+   },
+   {
+    "run": "air_full2",
+    "task": "airfoil_self_noise",
+    "aid": "E3",
+    "family": "PAIRWISE",
+    "seconds": 27.021,
+    "t_fit": null,
+    "law": 162.64,
+    "ratio": 0.166
+   },
+   {
+    "run": "air_full2",
+    "task": "airfoil_self_noise",
+    "aid": "HAL_s1_m1",
+    "family": "HAL",
+    "seconds": 3.419,
+    "t_fit": null,
+    "law": 4.77,
+    "ratio": 0.717
+   },
+   {
+    "run": "air_full2",
+    "task": "airfoil_self_noise",
+    "aid": "HAL_s0_m1",
+    "family": "HAL",
+    "seconds": 3.557,
+    "t_fit": null,
+    "law": 5.6,
+    "ratio": 0.635
+   },
+   {
+    "run": "air_full",
+    "task": "airfoil_self_noise",
+    "aid": "HAL_s1_m1",
+    "family": "HAL",
+    "seconds": 4.771,
+    "t_fit": null,
+    "law": 4.77,
+    "ratio": 1.0
+   },
+   {
+    "run": "air_full",
+    "task": "airfoil_self_noise",
+    "aid": "HAL_s0_m1",
+    "family": "HAL",
+    "seconds": 4.977,
+    "t_fit": null,
+    "law": 5.6,
+    "ratio": 0.888
+   },
+   {
+    "run": "houses_cpu_deadline90",
+    "task": "houses",
+    "aid": "E1",
+    "family": "LINEAR",
+    "seconds": 2.435,
+    "t_fit": 0.395,
+    "law": 3.76,
+    "ratio": 0.648
+   },
+   {
+    "run": "houses_cpu_deadline90",
+    "task": "houses",
+    "aid": "E2",
+    "family": "ADDITIVE",
+    "seconds": 17.777,
+    "t_fit": 14.982,
+    "law": 75.24,
+    "ratio": 0.236
+   },
+   {
+    "run": "houses_deadline150",
+    "task": "houses",
+    "aid": "E1",
+    "family": "LINEAR",
+    "seconds": 2.09,
+    "t_fit": 0.265,
+    "law": 3.76,
+    "ratio": 0.556
+   },
+   {
+    "run": "houses_std",
+    "task": "houses",
+    "aid": "E1",
+    "family": "LINEAR",
+    "seconds": 1.77,
+    "t_fit": 0.246,
+    "law": 3.76,
+    "ratio": 0.471
+   },
+   {
+    "run": "houses_std",
+    "task": "houses",
+    "aid": "E6@4096",
+    "family": "KERNEL",
+    "seconds": 258.053,
+    "t_fit": 254.575,
+    "law": 125.12,
+    "ratio": 2.062
+   },
+   {
+    "run": "houses_std",
+    "task": "houses",
+    "aid": "E7@4096",
+    "family": "KERNEL",
+    "seconds": 272.15,
+    "t_fit": 268.562,
+    "law": 152.26,
+    "ratio": 1.787
+   },
+   {
+    "run": "houses_std",
+    "task": "houses",
+    "aid": "E4@4096",
+    "family": "KERNEL",
+    "seconds": 559.696,
+    "t_fit": 555.608,
+    "law": 233.81,
+    "ratio": 2.394
+   },
+   {
+    "run": "houses_std",
+    "task": "houses",
+    "aid": "E5@4096",
+    "family": "KERNEL",
+    "seconds": 533.349,
+    "t_fit": 529.141,
+    "law": 237.98,
+    "ratio": 2.241
+   },
+   {
+    "run": "houses_std",
+    "task": "houses",
+    "aid": "E2",
+    "family": "ADDITIVE",
+    "seconds": 11.353,
+    "t_fit": 9.395,
+    "law": 75.24,
+    "ratio": 0.151
+   }
+  ],
+  "proc_overhead_s_median": 3.5879999999999654
+ },
+ "sources": {},
+ "families_pre_p0": {
+  "KERNEL": {
+   "factor": 1.1878618204944953,
+   "sd_log": 0.5,
+   "n": 52,
+   "source": "c_lite_v12.csv (laptop, measured; regression rows)",
+   "ratio_q10_q50_q90": [
+    0.833,
+    1.188,
+    1.584
+   ]
+  },
+  "LINEAR": {
+   "factor": 1.2882846153437795,
+   "sd_log": 0.7847026139687631,
+   "n": 50,
+   "source": "member_cost_v16.csv measured rows (laptop / Modal CPU 4c mix); S1 law shape"
+  },
+  "PAIRWISE": {
+   "factor": 1.1593883261468607,
+   "sd_log": 1.1345837844074627,
+   "n": 19,
+   "source": "member_cost_v16.csv measured rows (laptop / Modal CPU 4c mix); S1 law shape"
+  },
+  "ADDITIVE": {
+   "factor": 0.8077227301332983,
+   "sd_log": 1.0881992720347609,
+   "n": 27,
+   "source": "member_cost_v16.csv measured rows (laptop / Modal CPU 4c mix); S1 law shape"
+  },
+  "HAL": {
+   "factor": 0.34951070459071376,
+   "sd_log": 0.5468692477572039,
+   "n": 9,
+   "source": "member_cost_v16.csv measured rows (laptop / Modal CPU 4c mix); S1 law shape"
+  }
+ },
+ "r26_rows": {
+  "KERNEL": 176,
+  "LINEAR": 27,
+  "ADDITIVE": 4,
+  "PAIRWISE": 1,
+  "HAL": 4
+ },
+ "c_shared_gpu": {
+  "n": 109,
+  "ratio_median": 1.675,
+  "window": [
+   "2026-12-01 05:57",
+   "2026-12-01 09:07"
+  ],
+  "note": "not used in the C factor (contention)"
+ },
+ "o3_tau_grid_record": {
+  "n": 44,
+  "ratio_median": 3.485,
+  "note": "tau-grid fits (9 taus per record); not used in the C factor"
+ },
+ "s1_costmodel_sha256": "1ed461f0fee3c3bda8ab30e78772ad6f85e5e58f46b0f28974c1b3eec11e3421"
+}

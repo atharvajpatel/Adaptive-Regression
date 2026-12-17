@@ -1,0 +1,30 @@
+{
+ "cpu4_unpinned_2226": {
+  "gflops": 161.6,
+  "values": [
+   162.7,
+   164.3,
+   161.6,
+   152.2,
+   116.5
+  ],
+  "time": "2026-12-02 22:25:52",
+  "note": "quiet-host reference: no lease active, CPU load ~10 %; median of 5 x best-of-3 r28_e3gate._bench('cpu') at 4 BLAS threads"
+ },
+ "cpu4": {
+  "gflops": 123.35,
+  "values": [
+   123.3,
+   123.5,
+   120.7,
+   114.5,
+   117.4,
+   124.8,
+   125.0
+  ],
+  "time": "2026-12-02 23:58:42",
+  "lease_id": "9ac55fab",
+  "other_leases": [],
+  "note": "reference INSIDE the 4-thread run lease (pinned threads); median of 7 x best-of-3 r28_e3gate._bench('cpu'); measured at chain start"
+ }
+}

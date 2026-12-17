@@ -1,0 +1,246 @@
+{
+ "created": "2026-12-04 19:29:25",
+ "rule": "gpu_ab t1 (kcache_gb 2.0, auto device, nosync, prune): same choices and OOF / wk / wl / wc max rel diff 0.0",
+ "rows": [
+  {
+   "task": "superconductivity",
+   "member": "E7",
+   "M": 4096,
+   "n": 9374,
+   "split": "d2_0",
+   "source": "std.jsonl",
+   "time": "2026-12-04 16:41:12",
+   "t1_speedup": 1.457,
+   "t1_r34d": {
+    "kg": 6,
+    "gg": 1,
+    "n_kernel_groups": 2,
+    "n_candidates": 6,
+    "n_pruned": 3,
+    "prune": true,
+    "nosync": true,
+    "kcache_device": "cpu"
+   }
+  },
+  {
+   "task": "superconductivity",
+   "member": "E4",
+   "M": 4096,
+   "n": 9374,
+   "split": "d2_0",
+   "source": "std.jsonl",
+   "time": "2026-12-04 16:58:46",
+   "t1_speedup": 1.444,
+   "t1_r34d": {
+    "kg": 6,
+    "gg": 1,
+    "n_kernel_groups": 2,
+    "n_candidates": 3,
+    "n_pruned": 8,
+    "prune": true,
+    "nosync": true,
+    "kcache_device": "cpu"
+   }
+  },
+  {
+   "task": "physiochemical_protein",
+   "member": "E4",
+   "M": 4096,
+   "n": 20325,
+   "split": "d2_0",
+   "source": "std.jsonl",
+   "time": "2026-12-04 17:14:38",
+   "t1_speedup": 0.972,
+   "t1_r34d": {
+    "kg": 3,
+    "gg": 1,
+    "n_kernel_groups": 4,
+    "n_candidates": 5,
+    "n_pruned": 6,
+    "prune": true,
+    "nosync": true,
+    "kcache_device": "cpu"
+   }
+  },
+  {
+   "task": "physiochemical_protein",
+   "member": "E6",
+   "M": 4096,
+   "n": 20325,
+   "split": "d2_0",
+   "source": "std.jsonl",
+   "time": "2026-12-04 17:43:18",
+   "t1_speedup": 1.044,
+   "t1_r34d": {
+    "kg": 3,
+    "gg": 1,
+    "n_kernel_groups": 3,
+    "n_candidates": 8,
+    "n_pruned": 1,
+    "prune": true,
+    "nosync": true,
+    "kcache_device": "cpu"
+   }
+  },
+  {
+   "task": "houses",
+   "member": "E4",
+   "M": 4096,
+   "n": 9173,
+   "split": "d2_0",
+   "source": "std_rest.jsonl",
+   "time": "2026-12-04 18:18:53",
+   "t1_speedup": 1.176,
+   "t1_r34d": {
+    "kg": 7,
+    "gg": 1,
+    "n_kernel_groups": 2,
+    "n_candidates": 4,
+    "n_pruned": 7,
+    "prune": true,
+    "nosync": true,
+    "kcache_device": "cpu"
+   }
+  },
+  {
+   "task": "houses",
+   "member": "E7",
+   "M": 4096,
+   "n": 9173,
+   "split": "d2_0",
+   "source": "std_rest.jsonl",
+   "time": "2026-12-04 18:31:31",
+   "t1_speedup": 1.109,
+   "t1_r34d": {
+    "kg": 7,
+    "gg": 1,
+    "n_kernel_groups": 2,
+    "n_candidates": 4,
+    "n_pruned": 5,
+    "prune": true,
+    "nosync": true,
+    "kcache_device": "cpu"
+   }
+  },
+  {
+   "task": "houses",
+   "member": "E5",
+   "M": 4096,
+   "n": 9173,
+   "split": "d2_0",
+   "source": "std_rest.jsonl",
+   "time": "2026-12-04 18:36:25",
+   "t1_speedup": 1.112,
+   "t1_r34d": {
+    "kg": 7,
+    "gg": 1,
+    "n_kernel_groups": 2,
+    "n_candidates": 5,
+    "n_pruned": 6,
+    "prune": true,
+    "nosync": true,
+    "kcache_device": "cpu"
+   }
+  },
+  {
+   "task": "houses",
+   "member": "E6",
+   "M": 4096,
+   "n": 9173,
+   "split": "d2_0",
+   "source": "std_rest.jsonl",
+   "time": "2026-12-04 18:47:01",
+   "t1_speedup": 1.146,
+   "t1_r34d": {
+    "kg": 7,
+    "gg": 1,
+    "n_kernel_groups": 2,
+    "n_candidates": 4,
+    "n_pruned": 5,
+    "prune": true,
+    "nosync": true,
+    "kcache_device": "cpu"
+   }
+  },
+  {
+   "task": "superconductivity",
+   "member": "E5",
+   "M": 4096,
+   "n": 9374,
+   "split": "d2_0",
+   "source": "std_rest.jsonl",
+   "time": "2026-12-04 18:51:49",
+   "t1_speedup": 1.227,
+   "t1_r34d": {
+    "kg": 6,
+    "gg": 1,
+    "n_kernel_groups": 2,
+    "n_candidates": 11,
+    "n_pruned": 0,
+    "prune": true,
+    "nosync": true,
+    "kcache_device": "cpu"
+   }
+  },
+  {
+   "task": "superconductivity",
+   "member": "E6",
+   "M": 4096,
+   "n": 9374,
+   "split": "d2_0",
+   "source": "std_rest.jsonl",
+   "time": "2026-12-04 19:05:39",
+   "t1_speedup": 1.048,
+   "t1_r34d": {
+    "kg": 6,
+    "gg": 1,
+    "n_kernel_groups": 2,
+    "n_candidates": 6,
+    "n_pruned": 3,
+    "prune": true,
+    "nosync": true,
+    "kcache_device": "cpu"
+   }
+  },
+  {
+   "task": "physiochemical_protein",
+   "member": "E5",
+   "M": 4096,
+   "n": 20325,
+   "split": "d2_0",
+   "source": "std_rest.jsonl",
+   "time": "2026-12-04 19:13:44",
+   "t1_speedup": 1.101,
+   "t1_r34d": {
+    "kg": 3,
+    "gg": 1,
+    "n_kernel_groups": 4,
+    "n_candidates": 11,
+    "n_pruned": 0,
+    "prune": true,
+    "nosync": true,
+    "kcache_device": "cpu"
+   }
+  },
+  {
+   "task": "physiochemical_protein",
+   "member": "E7",
+   "M": 4096,
+   "n": 20325,
+   "split": "d2_0",
+   "source": "std_rest.jsonl",
+   "time": "2026-12-04 19:21:44",
+   "t1_speedup": 1.008,
+   "t1_r34d": {
+    "kg": 3,
+    "gg": 1,
+    "n_kernel_groups": 3,
+    "n_candidates": 9,
+    "n_pruned": 0,
+    "prune": true,
+    "nosync": true,
+    "kcache_device": "cpu"
+   }
+  }
+ ]
+}

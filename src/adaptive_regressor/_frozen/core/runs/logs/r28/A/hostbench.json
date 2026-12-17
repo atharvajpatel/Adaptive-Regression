@@ -1,0 +1,24 @@
+{
+ "ap_legion|cpu:AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD": {
+  "gflops": 283.94,
+  "time": "2026-12-02 06:51:37",
+  "device": "cpu"
+ },
+ "cpu_laptop": {
+  "gflops": 283.94,
+  "time": "2026-12-02 06:51:37",
+  "device": "cpu",
+  "alias_of": "ap_legion|cpu:AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD"
+ },
+ "ap_legion|cuda:NVIDIA GeForce RTX 5070 Laptop GPU": {
+  "gflops": 316.08,
+  "time": "2026-12-02 09:07:40",
+  "device": "cuda"
+ },
+ "laptop_rtx5070": {
+  "gflops": 316.08,
+  "time": "2026-12-02 09:07:40",
+  "device": "cuda",
+  "alias_of": "ap_legion|cuda:NVIDIA GeForce RTX 5070 Laptop GPU"
+ }
+}

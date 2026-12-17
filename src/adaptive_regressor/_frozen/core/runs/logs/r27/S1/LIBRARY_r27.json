@@ -1,0 +1,423 @@
+{
+ "schema": "har_library_r27/1",
+ "status": "final",
+ "time": "2026-12-02 04:48:47",
+ "round": "27 S1 (P2c)",
+ "scope": "regression only; dev data only; HAR native library (no EBM / APLR / HAL / boosting)",
+ "regimes": {
+  "fast": {
+   "hard_s": 300,
+   "stop_s": 240,
+   "M_rule": "M_f = largest rung <= 2048 whose 4 kernel fits (q50) use <= 70 % of (240 - prep) s"
+  },
+  "standard": {
+   "hard_s": 3600,
+   "stop_s": 3540,
+   "M_rule": "M_s = largest rung in {1024, 2048, 4096} whose 4 kernel fits (q84) fit 2700 s"
+  },
+  "full": {
+   "hard_s": 14400,
+   "stop_s": 14340
+  }
+ },
+ "start_rule": "an action starts only when its q84 estimate fits the time left (anytime26 runner)",
+ "stack": {
+  "combiner": "NNLS on OOF columns (raw mode)",
+  "export": "halmodel/anytime26.Model26.export_equation: score s(x) = b0 + sum w_j f_j(x); prediction = clip(s(x), y_min, y_max); piecewise (region) members carry router_export"
+ },
+ "exactness": {
+  "routing": "router inequalities / intervals in the export",
+  "fallback": "box lo / hi per region",
+  "clip": "y range in the stack export",
+  "status": "routing + BOX fallback + clip: JSON rebuild vs predictor <= 7.4e-12 relative on 5 tasks (runs/logs/r27/S1/export_check.json); P1c E10 / E11 hard rebuild <= 4.4e-12."
+ },
+ "cost_refit": "<HAR_ROOT>\\runs\\logs\\r27\\S1\\costfit_r27.json",
+ "members": [
+  {
+   "id": "E1",
+   "family": "LINEAR",
+   "tier": "core",
+   "eligibility": {
+    "rule": "always (regression)",
+    "protected": true
+   },
+   "cost": {
+    "law": "S1 fam law E1 x 0.184",
+    "measured_s": "about 5 (law; O5 smoke)"
+   },
+   "regimes": {
+    "fast": 1,
+    "standard": 1,
+    "full": 1
+   },
+   "export": "halmodel/export25.export_glm_member (v12 LinearV12; v15 input clip); fold-mean predictor",
+   "evidence": "v16 core; protected first action"
+  },
+  {
+   "id": "E7",
+   "family": "KERNEL",
+   "tier": "core",
+   "eligibility": {
+    "rule": "always (regression)",
+    "M": "fast: M_f; standard / full: M_s (har_actions rule)"
+   },
+   "cost": {
+    "law": "runs/r26_common.make_cost_model KERNEL law (S1 c_features x c coefficients, explicit M) x the r26 factor 0.977",
+    "refit": {
+     "n": 90,
+     "factor_vs_current_law": 1.2682364027974624,
+     "sd_log": 0.3825989704414292,
+     "ratio_min": 0.5758923556882771,
+     "ratio_max": 2.715653817077722,
+     "sources": [
+      "P1b laptop",
+      "S1 Fast laptop"
+     ]
+    },
+    "note": "factor_vs_current_law multiplies the current law (KERNEL family factor); sd_log for q84"
+   },
+   "regimes": {
+    "fast": 2,
+    "standard": 2,
+    "full": 2
+   },
+   "export": "halmodel/export25.export_nys_member (exact Nystrom table, v14 nys_decomp subsets)",
+   "evidence": "largest stack weight on physiochemical (0.61); core since v16"
+  },
+  {
+   "id": "E6",
+   "family": "KERNEL",
+   "tier": "core",
+   "eligibility": {
+    "rule": "always (regression)",
+    "M": "as E7"
+   },
+   "cost": {
+    "law": "runs/r26_common.make_cost_model KERNEL law (S1 c_features x c coefficients, explicit M) x the r26 factor 0.977",
+    "refit": {
+     "n": 90,
+     "factor_vs_current_law": 1.2682364027974624,
+     "sd_log": 0.3825989704414292,
+     "ratio_min": 0.5758923556882771,
+     "ratio_max": 2.715653817077722,
+     "sources": [
+      "P1b laptop",
+      "S1 Fast laptop"
+     ]
+    },
+    "note": "factor_vs_current_law multiplies the current law (KERNEL family factor); sd_log for q84"
+   },
+   "regimes": {
+    "fast": 3,
+    "standard": 3,
+    "full": 3
+   },
+   "export": "halmodel/export25.export_nys_member",
+   "evidence": "P1b: weight 0.42 on diamonds"
+  },
+  {
+   "id": "E4",
+   "family": "KERNEL",
+   "tier": "core",
+   "eligibility": {
+    "rule": "always (regression); R_BIT fires -> params linear=False"
+   },
+   "cost": {
+    "law": "runs/r26_common.make_cost_model KERNEL law (S1 c_features x c coefficients, explicit M) x the r26 factor 0.977",
+    "refit": {
+     "n": 90,
+     "factor_vs_current_law": 1.2682364027974624,
+     "sd_log": 0.3825989704414292,
+     "ratio_min": 0.5758923556882771,
+     "ratio_max": 2.715653817077722,
+     "sources": [
+      "P1b laptop",
+      "S1 Fast laptop"
+     ]
+    },
+    "note": "factor_vs_current_law multiplies the current law (KERNEL family factor); sd_log for q84"
+   },
+   "regimes": {
+    "fast": 4,
+    "standard": 4,
+    "full": 4
+   },
+   "export": "halmodel/export25.export_nys_member",
+   "evidence": "largest base weight on houses / superconductivity (P1b)"
+  },
+  {
+   "id": "E5",
+   "family": "KERNEL",
+   "tier": "core",
+   "eligibility": {
+    "rule": "always (regression)",
+    "M": "as E7"
+   },
+   "cost": {
+    "law": "runs/r26_common.make_cost_model KERNEL law (S1 c_features x c coefficients, explicit M) x the r26 factor 0.977",
+    "refit": {
+     "n": 90,
+     "factor_vs_current_law": 1.2682364027974624,
+     "sd_log": 0.3825989704414292,
+     "ratio_min": 0.5758923556882771,
+     "ratio_max": 2.715653817077722,
+     "sources": [
+      "P1b laptop",
+      "S1 Fast laptop"
+     ]
+    },
+    "note": "factor_vs_current_law multiplies the current law (KERNEL family factor); sd_log for q84"
+   },
+   "regimes": {
+    "fast": 5,
+    "standard": 5,
+    "full": 5
+   },
+   "export": "halmodel/export25.export_nys_member",
+   "evidence": "P1b: weight only on superconductivity (0.20)"
+  },
+  {
+   "id": "E2",
+   "family": "ADDITIVE",
+   "tier": "core",
+   "eligibility": {
+    "rule": "FIRE_E2 fires (1..DADD_DCONT multi-valued numeric columns) AND q84 fits the time left (affordable)"
+   },
+   "cost": {
+    "law": "S1 fam law E2 x 0.718",
+    "refit": {
+     "n": 12,
+     "factor_vs_current_law": 0.24264272744609916,
+     "sd_log": 0.6243660387043688,
+     "ratio_min": 0.1241295025594211,
+     "ratio_max": 0.6259281392874693,
+     "sources": [
+      "P1b laptop real"
+     ]
+    }
+   },
+   "regimes": {
+    "fast": 6,
+    "standard": 6,
+    "full": 6
+   },
+   "export": "halmodel/export25.export_glm_member (additive GLM)",
+   "evidence": "P1b weight <= 0.09; cheap (12-59 s)"
+  },
+  {
+   "id": "R_BIT",
+   "family": "rule",
+   "tier": "core",
+   "eligibility": {
+    "rule": "halmodel/rbit26.fires(X_train) (label-free sparse-binary profile)",
+    "effect": "E4 / E7 (and their rungs) fit with linear=False; no new action"
+   },
+   "cost": {
+    "law": "no extra action; profile < 1 s"
+   },
+   "regimes": {},
+   "export": "flag in the kernel member export (params linear=False)",
+   "evidence": "PROVISIONAL: fires on 1 of 13 tasks; external validation still needed"
+  },
+  {
+   "id": "E8@2048 / E9@2048",
+   "family": "PIECEWISE",
+   "tier": "conditional",
+   "eligibility": {
+    "rule": "FIRE_E8_E11 fires (U > v16 M) AND n >= 6000; router = k-means k 4 on z(x) (all encoded features), seed 20261201, min region max(300, 0.02 n), k drops to 3 / 2 if needed",
+    "fallback": "BOX: a dev-test row outside the box of its region takes the global E<k> value"
+   },
+   "cost": {
+    "law": "PIECEWISE law: K x KERNEL law(n / K rows, local M), sd + 0.3",
+    "refit": {
+     "n": 30,
+     "factor_vs_current_law": 0.3366061046849249,
+     "sd_log": 0.606010248314764,
+     "ratio_min": 0.12844732605438142,
+     "ratio_max": 1.0248842737797463,
+     "sources": [
+      "measured (P1, L4)",
+      "measured (P1b, laptop)"
+     ]
+    },
+    "note": "one member = one routed E4 or E7; pair = 2 members"
+   },
+   "regimes": {
+    "fast": 7,
+    "standard": 8,
+    "full": 8
+   },
+   "params": {
+    "local": [
+     "E4",
+     "E7"
+    ],
+    "M": 2048,
+    "gamma": "full grid on the largest region, fixed elsewhere"
+   },
+   "export": "halmodel/routed26.CentroidRouter.export (inequalities) + soft26.BoxEnvelope.export (lo / hi per region) + per-region export_nys_member + boundary-jump table (P1c)",
+   "evidence": "P2b real Fast library (E1 + E4/E5/E6/E7 @M_f + E2): add gate PASS 5/5 (diamonds -4.70, houses -1.25, miami -1.30, physio -4.52, supercond -9.99 %; 3/3 wins everywhere; control <= 2.2e-16). Fits the 240 s Fast stop (measured, GPU shared) on 2/5 (diamonds, supercond). P1b full library: add 3/4 (houses -0.42 % fails). Null clean 5/5; BOX-fallback null clean 5/5 (S1). Export exact (S1 export_check <= 7.4e-12)."
+  },
+  {
+   "id": "E10 / E11",
+   "family": "PIECEWISE",
+   "tier": "conditional",
+   "eligibility": {
+    "rule": "FIRE_E8_E11 fires AND n >= 6000; routing feature = depth-2 CART distillation of the K4 partition (label-free), <= 3 quartile cuts (ties merge bins); HARD routing"
+   },
+   "cost": {
+    "law": "PIECEWISE law: K x KERNEL law(n / K rows, local M), sd + 0.3",
+    "refit": {
+     "n": 30,
+     "factor_vs_current_law": 0.3366061046849249,
+     "sd_log": 0.606010248314764,
+     "ratio_min": 0.12844732605438142,
+     "ratio_max": 1.0248842737797463,
+     "sources": [
+      "measured (P1, L4)",
+      "measured (P1b, laptop)"
+     ]
+    },
+    "note": "one member = one routed E4 or E7; pair = 2 members"
+   },
+   "regimes": {
+    "fast": 8,
+    "standard": 7,
+    "full": 7
+   },
+   "params": {
+    "local": [
+     "E4",
+     "E7"
+    ],
+    "M": 2048
+   },
+   "export": "halmodel/routed26.ThresholdRouter.export (intervals) + per-region export_nys_member + boundary-jump table",
+   "evidence": "P2b real Fast library: add gate PASS 5/5 (diamonds -8.47, houses -3.65, miami -2.46, physio -3.09, supercond -8.10 %; 3/3 wins). Fits 240 s on 1/5 (supercond). P1b full library add 4/4; null clean 5/5; HARD routing."
+  },
+  {
+   "id": "E3",
+   "family": "PAIRWISE",
+   "tier": "conditional",
+   "eligibility": {
+    "rule": "d_enc <= 40 AND n <= 15000, then runs/r27_e3policy.e3_gate: direct route when direct_peak_gb(n, P_max) <= 0.85 (LEASE_VRAM_GB - 0.5); PCG only when P <= 10000; admit when q84 fits the time left; starts after E10 / E11 / E8@2048 / E9@2048",
+    "note": "laptop (RTX 5070, fp64): the direct route is NOT faster at P about 8 000 (n 9 173, P 7 874: 4 142 s direct vs 2 788 s PCG); the direct law has ONE point, so its q84 (x e^0.7) stays conservative; no speedup is assumed in any regime plan"
+   },
+   "cost": {
+    "pcg": "4.42 x S1 E3 law; q84 x exp(1.14)",
+    "direct": {
+     "a": 3890.910920582422,
+     "b": 30.0,
+     "sd_log": 0.7,
+     "n_points": 1,
+     "form": "t = a (n P^2 + P^3) / 1e12 + b; n = all dev-train rows, P = max basis size over the 6 fits",
+     "source": "runs/logs/r27/S1/v1/<split>/fit.json"
+    },
+    "refit_pcg": {
+     "n": 3,
+     "factor_vs_current_law": 3.9584662411563727,
+     "sd_log": 0.3,
+     "ratio_min": 2.722653553300338,
+     "ratio_max": 4.431053449163364,
+     "sources": [
+      "P1b laptop PCG"
+     ]
+    },
+    "refit_direct": {
+     "n": 1,
+     "factor_vs_current_law": 6.584224475607975,
+     "sd_log": 0.7,
+     "ratio_min": 6.584224475607975,
+     "ratio_max": 6.584224475607975,
+     "sources": [
+      "S1 direct d0_0"
+     ],
+     "law": {
+      "a": 3890.910920582422,
+      "b": 30.0,
+      "sd_log": 0.7,
+      "n_points": 1,
+      "form": "t = a (n P^2 + P^3) / 1e12 + b; n = all dev-train rows, P = max basis size over the 6 fits",
+      "source": "runs/logs/r27/S1/v1/<split>/fit.json"
+     }
+    }
+   },
+   "regimes": {
+    "standard": 9,
+    "full": 9
+   },
+   "export": "comp_fast har_s1c_pc: components(X) (intercept + exact purified component sums)",
+   "evidence": "P2a (S1, houses d0_0, direct route, 8 GB lease, GPU shared with S2): wall 4142 s vs 2788 s PCG (P1b) = 0.67x, the direct route is SLOWER on the laptop (fp64 dense solves at P 7874, about 230-276 per fit, 516-899 s per fit); 0 PCG solves; peak VRAM 5.15 GB alloc; solve residual max 6.0e-5, median 9.6e-11; equation gap 2.5e-14 (purified) / 3.7e-14 (raw). Accuracy: OOF RMSE 0.2394 vs 0.2429 PCG, test 0.23982 vs 0.23991; prediction gap test 0.027 SD, OOF 0.117 SD. Stack: E3d adds -1.92 % to noE3 (PCG E3 -1.77 %, w 0.40); -0.83 % over noE3+E10 / E11 (PCG -0.81 %); -1.72 % over noE3+E8@2048 / E9@2048 (PCG -1.59 %); E10 / E11 adds -1.72 % with E3d (-1.85 % with PCG E3); control 2.2e-16. Modal L4 (S2 Full houses run): E3 committed about 970 s after the previous commit (approximate action wall). d0_1 / d0_2 not refit (coordinator decision). Gate: conservative, one-point direct law."
+  },
+  {
+   "id": "E13@4096 / E14@4096",
+   "family": "PIECEWISE",
+   "tier": "conditional",
+   "eligibility": {
+    "rule": "as E8@2048 / E9@2048; full gamma grid per region; Full only (after the Standard list)"
+   },
+   "cost": {
+    "law": "PIECEWISE law: K x KERNEL law(n / K rows, local M), sd + 0.3",
+    "refit": {
+     "n": 30,
+     "factor_vs_current_law": 0.3366061046849249,
+     "sd_log": 0.606010248314764,
+     "ratio_min": 0.12844732605438142,
+     "ratio_max": 1.0248842737797463,
+     "sources": [
+      "measured (P1, L4)",
+      "measured (P1b, laptop)"
+     ]
+    },
+    "note": "one member = one routed E4 or E7; pair = 2 members"
+   },
+   "regimes": {
+    "full": 10
+   },
+   "params": {
+    "local": [
+     "E4",
+     "E7"
+    ],
+    "M": 4096
+   },
+   "export": "as E8@2048 / E9@2048 (hard router; BOX fallback not yet tested for E13@4096 / E14@4096)",
+   "evidence": "P1b full-library add 4 / 4 (-0.94 to -4.59 %); null clean 5 / 5"
+  },
+  {
+   "id": "G8192",
+   "family": "KERNEL",
+   "tier": "conditional",
+   "eligibility": {
+    "rule": "Full only; U > 4096; VRAM lease >= 9 GB; after E13@4096 / E14@4096; E4 skipped when the exact-X copy share >= 0.2 (singular Gram at M 8192)"
+   },
+   "cost": {
+    "law": "runs/r26_common.make_cost_model KERNEL law (S1 c_features x c coefficients, explicit M) x the r26 factor 0.977",
+    "refit": {
+     "n": 90,
+     "factor_vs_current_law": 1.2682364027974624,
+     "sd_log": 0.3825989704414292,
+     "ratio_min": 0.5758923556882771,
+     "ratio_max": 2.715653817077722,
+     "sources": [
+      "P1b laptop",
+      "S1 Fast laptop"
+     ]
+    },
+    "note": "factor_vs_current_law multiplies the current law (KERNEL family factor); sd_log for q84"
+   },
+   "regimes": {
+    "full": 11
+   },
+   "params": {
+    "members": [
+     "E4",
+     "E7"
+    ],
+    "M": 8192
+   },
+   "export": "halmodel/export25.export_nys_member",
+   "evidence": "P1b: houses -0.83 % at 866 s; overlaps the piecewise arms (kappa 0.08-0.34)"
+  }
+ ]
+}

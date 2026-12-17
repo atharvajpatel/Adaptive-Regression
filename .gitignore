@@ -1,0 +1,13 @@
+.venv*/
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.py[cod]
+*.nbi
+*.nbc
+.ruff_cache/
+.pytest_cache/
+# Fitted work dirs and benchmark output
+/work/
+/output/

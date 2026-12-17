@@ -1,0 +1,8 @@
+{
+ "a": 3890.910920582422,
+ "b": 30.0,
+ "sd_log": 0.7,
+ "n_points": 1,
+ "form": "t = a (n P^2 + P^3) / 1e12 + b; n = all dev-train rows, P = max basis size over the 6 fits",
+ "source": "runs/logs/r27/S1/v1/<split>/fit.json"
+}

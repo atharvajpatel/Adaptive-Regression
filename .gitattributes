@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# The engine files are checked by sha256 (_frozen/MANIFEST.json). Never convert line endings.
+* -text

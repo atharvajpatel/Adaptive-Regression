@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adaptive-regressor"
+version = "0.1.0"
+description = "HAR: an interpretable kernel Super Learner for tabular regression."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "Atharva Patel" }]
+requires-python = ">=3.11,<3.14"
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Artificial Intelligence"]
+# Versions = the frozen engine environment of the TabArena-Lite run , pinned where they
+# do not clash with TabArena's own pins. pandas / pyarrow are ranges: the engine ran pandas 3.1.1 / pyarrow 26.0.1,
+# TabArena pins pandas<2.4 / pyarrow<25; the benchmark run used pandas 2.3.3 / pyarrow 24.
+# torch: a CUDA build is needed for the kernel members (Linux PyPI wheels are CUDA builds; on Windows install from
+# https://download.pytorch.org/whl/cu130). NVRTC comes with the CUDA torch wheel; no CUDA toolkit is needed.
+dependencies = [
+  "numpy==2.5.5",
+  "scipy==1.18.1",
+  "scikit-learn==1.9.1",
+  "numba==0.68.1",
+  "torch==2.14.1",
+  "psutil==7.2.2",
+  "cloudpickle==3.1.3",  # member serialization (anytime26, harfinal.members)
+  "tqdm==4.70.1",
+  "joblib==1.6.0",
+  "threadpoolctl==3.8.0",
+  "pandas>=2.3,<3.2",
+  "pyarrow>=23.0.1",
+  "catboost==1.2.10",  # rule member E12 only, at fit time only; the predictor never imports it
+]
+
+[project.urls]
+Homepage = "https://github.com/atharvajpatel/Adaptive-Regression"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adaptive_regressor"]
+exclude = ["**/__pycache__", "**/*.pyc"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"THIRD_PARTY_NOTICES.md" = "adaptive_regressor/THIRD_PARTY_NOTICES.md"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/adaptive_regressor", "/tests/*.py", "/README.md", "/LICENSE", "/THIRD_PARTY_NOTICES.md", "/pyproject.toml"]
+exclude = ["**/__pycache__", "**/*.pyc"]
+
+[tool.ruff]
+# The frozen engine code under _frozen/ is a byte-for-byte copy of the benchmarked code; it is not reformatted.
+extend-exclude = ["src/adaptive_regressor/_frozen", "src/adaptive_regressor/_fast"]  # _fast: byte copy of the A1 kernels
+line-length = 120

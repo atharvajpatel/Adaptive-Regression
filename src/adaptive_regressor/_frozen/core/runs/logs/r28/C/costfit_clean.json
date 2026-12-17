@@ -1,0 +1,276 @@
+{
+ "note": "factor multiplies the CURRENT law (r27_anytime.make_cost: r26 laws incl. process overhead; PIECEWISE_SHARED = 0.35 x PIECEWISE). Clean = unshared laptop GPU (R28-C, GPU_TIMING.lock).",
+ "families": {
+  "KERNEL": {
+   "factor": 0.5746142719855016,
+   "sd_log": 0.3012062603988451,
+   "n": 144,
+   "ratio_min": 0.3059858365570086,
+   "ratio_max": 1.2774797652861536
+  },
+  "ADDITIVE": {
+   "factor": 0.3305931239291716,
+   "sd_log": 0.5326443167799513,
+   "n": 9,
+   "ratio_min": 0.14691371256840305,
+   "ratio_max": 0.5904348631139603
+  },
+  "LINEAR": {
+   "factor": 0.5427312170852331,
+   "sd_log": 0.2663986004007719,
+   "n": 12,
+   "ratio_min": 0.4588534860985536,
+   "ratio_max": 1.2179331625260807
+  },
+  "PIECEWISE": {
+   "factor": 0.43595075499309033,
+   "sd_log": 0.4141901764761049,
+   "n": 72,
+   "ratio_min": 0.19544132647486157,
+   "ratio_max": 0.8511262786785316
+  },
+  "PIECEWISE_SHARED": {
+   "factor": 0.6438685843399379,
+   "sd_log": 0.3227367954911012,
+   "n": 72,
+   "ratio_min": 0.3603467427546333,
+   "ratio_max": 1.1745617590815864
+  }
+ },
+ "cross_task": {
+  "houses": {
+   "KERNEL": {
+    "factor": 0.5626477248833677,
+    "sd_log": 0.3072579929300465,
+    "n": 108,
+    "ratio_min": 0.3059858365570086,
+    "ratio_max": 1.2774797652861536
+   },
+   "ADDITIVE": {
+    "factor": 0.4657593111801057,
+    "sd_log": 0.14357862078839428,
+    "n": 6,
+    "ratio_min": 0.3928015970375431,
+    "ratio_max": 0.5904348631139603
+   },
+   "LINEAR": {
+    "factor": 0.55203515247705,
+    "sd_log": 0.3019817782779256,
+    "n": 9,
+    "ratio_min": 0.46982729882393426,
+    "ratio_max": 1.2179331625260807
+   },
+   "PIECEWISE": {
+    "factor": 0.42877568807720456,
+    "sd_log": 0.41695834705234724,
+    "n": 54,
+    "ratio_min": 0.19544132647486157,
+    "ratio_max": 0.8511262786785316
+   },
+   "PIECEWISE_SHARED": {
+    "factor": 0.6692462991174405,
+    "sd_log": 0.3413392691396027,
+    "n": 54,
+    "ratio_min": 0.3603467427546333,
+    "ratio_max": 1.1745617590815864
+   }
+  },
+  "miami_housing": {
+   "KERNEL": {
+    "factor": 0.5672792760027925,
+    "sd_log": 0.2910095724637485,
+    "n": 108,
+    "ratio_min": 0.3059858365570086,
+    "ratio_max": 0.9732971542834975
+   },
+   "ADDITIVE": {
+    "factor": 0.2793911335189928,
+    "sd_log": 0.5906982234288547,
+    "n": 6,
+    "ratio_min": 0.14691371256840305,
+    "ratio_max": 0.5904348631139603
+   },
+   "LINEAR": {
+    "factor": 0.5620211568719615,
+    "sd_log": 0.3029571188595585,
+    "n": 9,
+    "ratio_min": 0.4588534860985536,
+    "ratio_max": 1.2179331625260807
+   },
+   "PIECEWISE": {
+    "factor": 0.42666889311358325,
+    "sd_log": 0.426689912199219,
+    "n": 54,
+    "ratio_min": 0.19544132647486157,
+    "ratio_max": 0.8511262786785316
+   },
+   "PIECEWISE_SHARED": {
+    "factor": 0.6389732035271469,
+    "sd_log": 0.2784620939853032,
+    "n": 54,
+    "ratio_min": 0.3666506892288423,
+    "ratio_max": 1.0166218209619269
+   }
+  },
+  "physiochemical_protein": {
+   "KERNEL": {
+    "factor": 0.5949526489655601,
+    "sd_log": 0.30155291775274184,
+    "n": 108,
+    "ratio_min": 0.33789017618756784,
+    "ratio_max": 1.2774797652861536
+   },
+   "ADDITIVE": {
+    "factor": 0.2776561411702354,
+    "sd_log": 0.5716747456698291,
+    "n": 6,
+    "ratio_min": 0.14691371256840305,
+    "ratio_max": 0.5117853076371051
+   },
+   "LINEAR": {
+    "factor": 0.5084707602231431,
+    "sd_log": 0.08976511173700151,
+    "n": 9,
+    "ratio_min": 0.4588534860985536,
+    "ratio_max": 0.6046146461334726
+   },
+   "PIECEWISE": {
+    "factor": 0.4244690953066984,
+    "sd_log": 0.41305414624736236,
+    "n": 54,
+    "ratio_min": 0.19544132647486157,
+    "ratio_max": 0.7966351298202907
+   },
+   "PIECEWISE_SHARED": {
+    "factor": 0.6369365987197024,
+    "sd_log": 0.3424280666550836,
+    "n": 54,
+    "ratio_min": 0.3603467427546333,
+    "ratio_max": 1.1745617590815864
+   }
+  },
+  "superconductivity": {
+   "KERNEL": {
+    "factor": 0.574102907886242,
+    "sd_log": 0.3031252994260382,
+    "n": 108,
+    "ratio_min": 0.3059858365570086,
+    "ratio_max": 1.2774797652861536
+   },
+   "ADDITIVE": {
+    "factor": 0.3305931239291716,
+    "sd_log": 0.5326443167799513,
+    "n": 9,
+    "ratio_min": 0.14691371256840305,
+    "ratio_max": 0.5904348631139603
+   },
+   "LINEAR": {
+    "factor": 0.5499887766561594,
+    "sd_log": 0.3082708792143789,
+    "n": 9,
+    "ratio_min": 0.4588534860985536,
+    "ratio_max": 1.2179331625260807
+   },
+   "PIECEWISE": {
+    "factor": 0.4651387560884978,
+    "sd_log": 0.39643558990059996,
+    "n": 54,
+    "ratio_min": 0.23113101490755253,
+    "ratio_max": 0.8511262786785316
+   },
+   "PIECEWISE_SHARED": {
+    "factor": 0.6309923786417853,
+    "sd_log": 0.3243049541582334,
+    "n": 54,
+    "ratio_min": 0.3603467427546333,
+    "ratio_max": 1.1745617590815864
+   }
+  }
+ },
+ "KERNEL_by_M": {
+  "KERNEL@512": {
+   "factor": 0.41446836287714184,
+   "n": 48
+  },
+  "KERNEL@1024": {
+   "factor": 0.5691623746234682,
+   "n": 48
+  },
+  "KERNEL@2048": {
+   "factor": 0.8042696074233386,
+   "n": 48
+  }
+ },
+ "by_task": {
+  "KERNEL|houses": 0.6120627271456782,
+  "KERNEL|miami_housing": 0.5971932358952513,
+  "KERNEL|physiochemical_protein": 0.5176764716423281,
+  "KERNEL|superconductivity": 0.5761510987953434,
+  "ADDITIVE|houses": 0.16655526180144148,
+  "ADDITIVE|miami_housing": 0.46286699018522687,
+  "ADDITIVE|physiochemical_protein": 0.4686697054463883,
+  "LINEAR|houses": 0.5157497287783256,
+  "LINEAR|miami_housing": 0.4887437484380275,
+  "LINEAR|physiochemical_protein": 0.659995930732488,
+  "LINEAR|superconductivity": 0.5215281172405175,
+  "PIECEWISE|houses": 0.45820442490559504,
+  "PIECEWISE|miami_housing": 0.4650255263351792,
+  "PIECEWISE|physiochemical_protein": 0.4722930007296449,
+  "PIECEWISE|superconductivity": 0.35892371577456833,
+  "PIECEWISE_SHARED|houses": 0.5733647736050013,
+  "PIECEWISE_SHARED|miami_housing": 0.6587809089290138,
+  "PIECEWISE_SHARED|physiochemical_protein": 0.6651204925778548,
+  "PIECEWISE_SHARED|superconductivity": 0.6840952908653395
+ },
+ "Mf": {
+  "houses|d0_0": {
+   "current": 2048,
+   "clean": 2048
+  },
+  "houses|d0_1": {
+   "current": 2048,
+   "clean": 2048
+  },
+  "houses|d0_2": {
+   "current": 2048,
+   "clean": 2048
+  },
+  "miami_housing|d0_0": {
+   "current": 2048,
+   "clean": 2048
+  },
+  "miami_housing|d0_1": {
+   "current": 2048,
+   "clean": 2048
+  },
+  "miami_housing|d0_2": {
+   "current": 2048,
+   "clean": 2048
+  },
+  "physiochemical_protein|d0_0": {
+   "current": 2048,
+   "clean": 2048
+  },
+  "physiochemical_protein|d0_1": {
+   "current": 2048,
+   "clean": 2048
+  },
+  "physiochemical_protein|d0_2": {
+   "current": 2048,
+   "clean": 2048
+  },
+  "superconductivity|d0_0": {
+   "current": 1024,
+   "clean": 2048
+  },
+  "superconductivity|d0_1": {
+   "current": 1024,
+   "clean": 2048
+  },
+  "superconductivity|d0_2": {
+   "current": 1024,
+   "clean": 2048
+  }
+ },
+ "time": "2026-12-02 09:07:20"
+}

@@ -1,0 +1,53 @@
+quantity,item,model_or_kind,value
+Ca_energy_share,FCFP6_1024_346,StdR,0.13302410055383984
+Ca_energy_share,FCFP6_1024_491,StdR,0.05950205559261903
+Ca_energy_share,FCFP6_1024_727,StdR,0.028213994021926356
+Ca_energy_share,FCFP6_1024_907,StdR,0.02614812455344253
+Ca_energy_share,FCFP6_1024_708,StdR,0.025795798212585284
+Ca_energy_share,FCFP6_1024_128,StdR,0.018685527988038075
+Ca_energy_share,FCFP6_1024_652,StdR,0.017741942362336335
+Ca_energy_share,FCFP6_1024_77,StdR,0.014489646326858051
+Ca_energy_share,FCFP6_1024_16,StdR,0.01426427249493604
+Ca_energy_share,FCFP6_1024_942,StdR,0.012780948579318068
+Ca_energy_share,FCFP6_1024_194,StdR,0.012483325816679654
+Ca_energy_share,FCFP6_1024_452,StdR,0.012084100820430257
+Ca_energy_share,FCFP6_1024_357,StdR,0.01194121445118689
+Ca_energy_share,FCFP6_1024_523,StdR,0.011724442107411668
+Ca_energy_share,FCFP6_1024_679,StdR,0.011696074807008253
+Ca_energy_share,FCFP6_1024_803,StdR,0.011560359883942405
+Ca_energy_share,FCFP6_1024_318,StdR,0.011427423600151298
+Ca_energy_share,FCFP6_1024_467,StdR,0.011184938299414198
+Ca_energy_share,FCFP6_1024_626,StdR,0.009824295915109619
+Ca_energy_share,FCFP6_1024_106,StdR,0.009625624747239306
+seconds_per_feature_1row,factorized_all_features,Fast,0.061349609375
+seconds_1row,factorized_all_features_total,Fast,62.822
+seconds_per_feature_1row,research_single_feature,Fast,2.065
+seconds_per_feature_1row,factorized_all_features,StdR,0.955783203125
+seconds_1row,factorized_all_features_total,StdR,978.722
+seconds_per_feature_1row,research_single_feature,StdR,20.582
+Ca_check_rel_sd,Fiat Fast,brute force (all 2^D subsets),2.6475895789614265e-15
+Ca_check_rel_sd,Fiat StdR,brute force (all 2^D subsets),2.2495312414701108e-15
+Ca_check_rel_sd,Food Fast,brute force (all 2^D subsets),2.9886766745706004e-13
+Ca_check_rel_sd,Food StdR,brute force (all 2^D subsets),7.729621505595358e-15
+Ca_check_rel_sd,airfoil Fast,brute force (all 2^D subsets),2.7163145595386457e-14
+Ca_check_rel_sd,airfoil StdR,brute force (all 2^D subsets),2.245248263520164e-14
+Ca_check_rel_sd,concrete Fast,brute force (all 2^D subsets),3.2912610279866345e-15
+Ca_check_rel_sd,concrete StdR,brute force (all 2^D subsets),2.6938811793674457e-15
+Ca_check_rel_sd,diamonds Fast,brute force (all 2^D subsets),3.9195055143686076e-13
+Ca_check_rel_sd,diamonds StdR,brute force (all 2^D subsets),2.5983615866417286e-12
+Ca_check_rel_sd,fish Fast,brute force (all 2^D subsets),1.1933207977327547e-15
+Ca_check_rel_sd,fish StdR,brute force (all 2^D subsets),1.7059726075349384e-15
+Ca_check_rel_sd,healthcare Fast,brute force (all 2^D subsets),1.44832312431272e-14
+Ca_check_rel_sd,healthcare StdR,brute force (all 2^D subsets),4.354563968652113e-15
+Ca_check_rel_sd,houses Fast,brute force (all 2^D subsets),2.196568470170538e-12
+Ca_check_rel_sd,houses StdR,brute force (all 2^D subsets),1.7993269754329483e-13
+Ca_check_rel_sd,physiochem Fast,brute force (all 2^D subsets),2.2704413423584992e-11
+Ca_check_rel_sd,physiochem StdR,brute force (all 2^D subsets),1.6961962019626256e-12
+Ca_check_rel_sd,wine Fast,brute force (all 2^D subsets),7.818162443846547e-15
+Ca_check_rel_sd,wine StdR,brute force (all 2^D subsets),8.148347661077932e-15
+Ca_check_rel_sd,TID Fast,single-feature routine (1 row),7.314113973925505e-14
+Ca_check_rel_sd,TID StdR,single-feature routine (1 row),5.3989319913222714e-14
+Ca_check_rel_sd,miami Fast,single-feature routine (1 row),6.9280014773553956e-12
+Ca_check_rel_sd,miami StdR,single-feature routine (1 row),3.033471232480078e-12
+Ca_check_rel_sd,supercond Fast,single-feature routine (1 row),2.693860704976039e-15
+Ca_check_rel_sd,supercond StdR,single-feature routine (1 row),4.95132096106742e-16
