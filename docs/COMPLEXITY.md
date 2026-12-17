@@ -1,7 +1,7 @@
-# How complex is a fitted HAR?
+# How complex is a fitted Adaptive Regression (AR) model?
 
-This report measures the 26 models of the TabArena-Lite regression run: 13 tasks, `HAR_StandardR` (Standard + R, "StdR"
-in the tables) and `HAR_Fast`. They are the exact models behind the reported scores. Nothing was refitted, and no test
+This report measures the 26 models of the TabArena-Lite regression run: 13 tasks, `AR_StandardR` (Standard + R, "StdR"
+in the tables) and `AR_Fast`. They are the exact models behind the reported scores. Nothing was refitted, and no test
 label was used.
 
 ## Findings
@@ -18,7 +18,7 @@ label was used.
 5. **Few feature subsets dominate when there are few features.** With 12 features or fewer, 2 to 8 subsets hold 80 % of
    the subset energy (Standard + R). `QSAR-TID-11` has 1 024 features and needs 115.
 
-So HAR is exactly decomposable on every task, but it is not always simple. The full predictor is always the sum of all
+So AR is exactly decomposable on every task, but it is not always simple. The full predictor is always the sum of all
 its terms; the cut models below only measure where the prediction comes from.
 
 ## Fidelity of the model cut at an interaction order

@@ -1,4 +1,4 @@
-r"""Exact explanations of a fitted HAR model: stack-level parts, feature terms and feature response functions.
+r"""Exact explanations of a fitted Adaptive Regression (AR) model: stack-level parts, feature terms and feature response functions.
 
 Use::
 
@@ -13,11 +13,11 @@ Use::
 Model. score s(x) = b0 + sum_j w_j m_j(x). Prediction yhat(x) = clip(s(x), y_min, y_max). The explanation reports
 the clip part Delta_clip(x) = yhat(x) - s(x) separately. The members m_j are the stack members with a non-zero weight.
 
-HAR is exactly decomposable into feature and feature-subset terms. Members with regions (E8 / E9 box, E10 / E11) are
+AR is exactly decomposable into feature and feature-subset terms. Members with regions (E8 / E9 box, E10 / E11) are
 piecewise functions: each region has its own exact decomposition, and the prediction switches between regions at
 fixed cut points. Such a piecewise (region) member is 1[x in region r] times the terms of the local function f_r.
 
-Members (every member type that HAR_StandardR and HAR_Fast can fit): E1 (main effects), the kernel members
+Members (every member type that AR_StandardR and AR_Fast can fit): E1 (main effects), the kernel members
 E4 / E5 / E6 / E7 and their landmark ladder rungs (subset terms), the piecewise (region) members E8 / E9 box and
 E10 / E11 (per region, as the kernel members), E2 (additive cubic splines, the mean of 5 outer-fold models; main
 effects), E3 (hinge splines, main effects and all pairs; the full-data refit) and the rule member E12 (rule subsets).
@@ -54,7 +54,7 @@ predictor on about 82 000 grid points (diamonds 9/9, QSAR_fish 6/6, superconduct
 Grids include both sides of knots, rule thresholds, router and box switches and clip crossings.
 
 Not supported (the load raises NotImplementedError): a training-mean model (nothing to explain), and structures
-that HAR_StandardR and HAR_Fast do not fit: E15 rule ensembles, soft E8 / E9 zones, binary tasks.
+that AR_StandardR and AR_Fast do not fit: E15 rule ensembles, soft E8 / E9 zones, binary tasks.
 """
 
 from __future__ import annotations
@@ -84,16 +84,16 @@ def load(work_dir: str, pairs: bool = True) -> Explainer:
     change any file. It runs on CPU. ``pairs``: compute all pairwise purified terms in ``explain`` (when the
     feature count is small enough).
     """
-    return Explainer(_core.HARExplainer(str(work_dir), dev="cpu", pairs=pairs))
+    return Explainer(_core.ARExplainer(str(work_dir), dev="cpu", pairs=pairs))
 
 
 class Explainer:
-    """Exact explanation of one fitted HAR model. Make it with ``adaptive_regressor.explain.load``.
+    """Exact explanation of one fitted AR model. Make it with ``adaptive_regressor.explain.load``.
 
     X: a raw feature frame, as for ``predict``. x: a raw frame with one row. a: the name of one original feature.
     """
 
-    def __init__(self, core: _core.HARExplainer):
+    def __init__(self, core: _core.ARExplainer):
         self.core = core
         self.features = _feature.FeatureAPI(core)
 
@@ -135,7 +135,7 @@ class Explainer:
     @staticmethod
     def part_sum(part):
         """Sum of one part of an ``explain`` result (intercept + mains + pairs + rest)."""
-        return _core.HARExplainer.part_sum(part)
+        return _core.ARExplainer.part_sum(part)
 
     def explain_subset(self, X, S, kind="purified"):
         """One named subset S (tuple of feature names), per member and region.

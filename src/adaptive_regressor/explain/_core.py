@@ -1,6 +1,6 @@
 # ruff: noqa: C408, B023
 # (verbatim port of verified research code: style lints are not fixed, so the numeric code stays a text copy)
-r"""Stack-level exact decomposition of a fitted HAR work dir (port of the verified research module har_explain.py).
+r"""Stack-level exact decomposition of a fitted AR work dir (port of the verified research module har_explain.py).
 
 This module only reads a fitted work dir. It does not change the fit, the members or the predictions. It runs on CPU
 (torch CPU tensors). At load, the CUDA storages in the member pickles are mapped to CPU (only during the load).
@@ -23,7 +23,7 @@ Members m_j and their exact parts:
       GA2M members. Exact export in _ga2m.py (added after the port; not part of the research module).
 
 Identifiability convention (purified terms). Reference measure mu = product over ORIGINAL variables o of the
-empirical marginal of x_o over the training rows of the HAR fit (data.pkl X; a categorical variable keeps its one-hot
+empirical marginal of x_o over the training rows of the AR fit (data.pkl X; a categorical variable keeps its one-hot
 columns together). Every term F_S (S non-empty) has mean 0 under mu_o for each o in S. The same mu is used for every
 member and every region, so sums of terms over members stay purified. The terms are exact algebra, not estimates.
 
@@ -90,7 +90,7 @@ def _load_engine(work):
     wdir, view = A.portable_work_dir(str(work))
     try:
         with _cpu_storages():
-            pred = E.HAR35Predictor(wdir, str(A.HAR_ROOT))
+            pred = E.HAR35Predictor(wdir, str(A.AR_ROOT))
     finally:
         if view:
             shutil.rmtree(view, ignore_errors=True)
@@ -822,7 +822,7 @@ class RuleTerm:
 
 
 # ================================================================================================ the explainer
-class HARExplainer:
+class ARExplainer:
     """Exact explanation of a finished HAR35 work dir. Loads on CPU. X: raw feature frame (as for predict)."""
 
     def __init__(self, work, dev="cpu", pairs=True):

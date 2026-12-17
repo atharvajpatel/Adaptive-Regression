@@ -1,20 +1,20 @@
-# adaptive-regressor
+# Adaptive Regression (AR)
 
-HAR is an interpretable kernel Super Learner for tabular **regression**. It was developed for regression only, with
-one aim: an accurate estimator whose full prediction function can be read. Every prediction is the exact sum of
+Adaptive Regression (AR) is an interpretable kernel Super Learner for tabular **regression**. It was developed for
+regression only, with one aim: an accurate estimator whose full prediction function can be read. Every prediction is the exact sum of
 feature and feature-subset terms. The terms come from the deployed model itself, not from a surrogate or a sampled
 approximation.
 
-This package holds the engine of the two TabArena entries:
+This repository holds the Python package `adaptive-regressor`, the engine of the two TabArena entries:
 
 | entry | name | budget per fit |
 |---|---|---|
-| `HAR_StandardR` | HAR (Standard + R) | up to 3 600 s |
-| `HAR_Fast` | HAR (Fast) | up to 300 s |
+| `AR_StandardR` | Adaptive Regression (Standard + R) | up to 3 600 s |
+| `AR_Fast` | Adaptive Regression (Fast) | up to 300 s |
 
 ## Install
 
-HAR needs one CUDA GPU, for the fit and for the prediction, and Python 3.11 to 3.13. There is no CPU mode.
+AR needs one CUDA GPU, for the fit and for the prediction, and Python 3.11 to 3.13. There is no CPU mode.
 
 ```bash
 pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130   # Windows only; Linux wheels have CUDA
@@ -24,7 +24,7 @@ python -c "import adaptive_regressor as A; print(A.check_install())"            
 
 No CUDA toolkit is necessary: torch compiles the fp64 kernels at run time (NVRTC).
 
-## What HAR is
+## What Adaptive Regression is
 
 - **A library of members.** Each member is fitted on 5 internal out-of-fold folds of the training rows.
 - **A convex stack.** Non-negative least squares on the out-of-fold predictions gives the member weights. The
@@ -35,16 +35,20 @@ No CUDA toolkit is necessary: torch compiles the fp64 kernels at run time (NVRTC
 |---|---|---|
 | E1 | Linear: ridge on one-hot and standardized numerics | both |
 | E2 | Additive splines (only when the rule FIRE_E2 fires) | both |
-| E3 | Pairwise interactions: hinge splines, main effects and all pairs | `HAR_StandardR` (size gate) |
+| E3 | Pairwise interactions: hinge splines, main effects and all pairs | `AR_StandardR` (size gate) |
 | E4 | Step kernel, all orders | both |
 | E5 | Step kernel, pairs (order <= 2) | both |
 | E6 | Spline kernel, pairs (order <= 2) | both |
 | E7 | Smooth kernel, all orders | both |
 | E8, E9 | Piecewise by clusters (k-means regions, box fallback): E8 step kernel, E9 smooth kernel | both (n >= 6 000) |
 | E10, E11 | Piecewise by one feature (quartile regions): E10 step kernel, E11 smooth kernel | both (n >= 6 000) |
-| E12 | Rules: ridge on CatBoost depth-4 leaf rules. CatBoost proposes the rules at fit time and is never called at prediction time | `HAR_StandardR` |
+| E12 | Rules: ridge on CatBoost depth-4 leaf rules. CatBoost proposes the rules at fit time and is never called at prediction time | `AR_StandardR` |
 
 A number after `@` is the count of kernel landmarks, for example `E4@2048`.
+
+**A note on the name HAR.** E4 to E11 use Highly Adaptive Ridge (HAR), a kernel method. HAR is one component of AR, not
+its name. The engine code and the fitted files use `har` in module names, file names and keys. These names stay, because
+the engine is the benchmarked code, byte for byte.
 
 ## Interpretability
 
@@ -69,7 +73,7 @@ How complex are the fitted models? We measured the 26 models behind the scores b
 ![Learned functions on healthcare_insurance_expenses](docs/figures/fig_healthcare.png)
 
 Limits. A model has many stored terms, and on data with many features a person cannot read all of them. A term shows
-what the model computes; it is not a causal effect. HAR gives no prediction intervals.
+what the model computes; it is not a causal effect. AR gives no prediction intervals.
 
 ## Results on TabArena-Lite (regression)
 
@@ -83,25 +87,25 @@ code, not an official leaderboard placement.
 | LightGBM (tuned + ensemble) | 1583 | [1502, 1648] |
 | CatBoost (tuned + ensemble) | 1548 | [1468, 1633] |
 | CatBoost (default) | 1428 | [1296, 1519] |
-| **HAR (Standard + R)** | **1386** | [1215, 1490] |
+| **Adaptive Regression (Standard + R)** | **1386** | [1215, 1490] |
 | LightGBM (default) | 1212 | [1096, 1274] |
 | EBM (tuned + ensemble) | 1196 | [953, 1360] |
 | RandomForest (tuned + ensemble) | 1172 | [1002, 1272] |
-| **HAR (Fast)** | **1154** | [964, 1286] |
+| **Adaptive Regression (Fast)** | **1154** | [964, 1286] |
 | APLR (tuned + ensemble) | 1092 | [921, 1203] |
 | RandomForest (default) | 1000 | [856, 1072] |
 
-HAR (Standard + R) has a lower RMSE than tuned and ensembled EBM on 12 of the 13 tasks, and than tuned and ensembled
+Adaptive Regression (Standard + R) has a lower RMSE than tuned and ensembled EBM on 12 of the 13 tasks, and than tuned and ensembled
 LightGBM on 3 of 13. The intervals are wide, because there are only 13 tasks. Median fit time: 1 026 s (Standard + R)
 and 135 s (Fast). Files: [`results/`](results/).
 
-**Development history.** Earlier HAR versions were scored on this Lite split during development. Each version was
+**Development history.** Earlier AR versions were scored on this Lite split during development. Each version was
 frozen before its score, and changes were chosen on development splits of the training rows. The Lite split is
 therefore not untouched, and these numbers can be optimistic for new data.
 
 ### Reproduce
 
-Install TabArena with the HAR system (`tabarena/systems/har`) and this package in one environment. Then:
+Install TabArena with the Adaptive Regression system (`tabarena/systems/adaptive_regression`) and this package in one environment. Then:
 
 ```bash
 python -P scripts/run_tabarena_lite.py --out output/lite --dry-run   # 26 jobs: 13 tasks, 2 entries
@@ -119,7 +123,7 @@ The TabArena wrapper drives the engine. To use the engine directly:
 import adaptive_regressor
 
 adaptive_regressor.ENGINE_FILE   # run as: python -u ENGINE_FILE fit <work_dir>
-adaptive_regressor.HAR_ROOT      # cfg["har_root"] of a fit
+adaptive_regressor.AR_ROOT      # cfg["har_root"] of a fit
 pred = adaptive_regressor.load_predictor(work_dir).predict(X)
 ```
 
@@ -153,7 +157,7 @@ ex.save_feature("carat", x, out_dir)           # the same, written to <out_dir>/
 ```
 
 Model: score s(x) = b0 + sum_j w_j m_j(x), prediction yhat = clip(s, y_min, y_max). The clip part
-Delta_clip = yhat - s is reported separately. HAR is exactly decomposable into feature and feature-subset terms.
+Delta_clip = yhat - s is reported separately. AR is exactly decomposable into feature and feature-subset terms.
 Members with regions (E8 / E9 box, E10 / E11) are piecewise functions: each region has its own exact decomposition, and the
 prediction switches between regions at fixed cut points. We call them piecewise (region) members.
 
@@ -166,7 +170,7 @@ Members and their exact terms:
 | E8 / E9 box, E10 / E11 | piecewise (region) members: one kernel member per region | per region, as the kernel member |
 | E2 | additive cubic splines, mean of the 5 outer-fold models | main effects |
 | E3 | hinge (degree-1) splines, main effects and all pairs, full-data refit | main effects and pairs |
-| E12 | ridge on leaf rules (`HAR_StandardR`) | all rule subsets |
+| E12 | ridge on leaf rules (`AR_StandardR`) | all rule subsets |
 
 Four views. Keep them apart.
 
@@ -187,7 +191,7 @@ Hardware and inputs:
   the prediction from the stored coefficients for the explanation only. It is not a supported predictor.
 - The load reads `data.pkl` (the training rows, a pandas pickle) for the reference measure mu. Use a pandas
   version that reads the pickle of the fit (the same major version as the fit).
-- Every member type that `HAR_StandardR` and `HAR_Fast` can fit is supported. The load raises
+- Every member type that `AR_StandardR` and `AR_Fast` can fit is supported. The load raises
   `NotImplementedError` for a training-mean model (nothing to explain) and for structures that these entries do
   not fit: E15 rule ensembles and soft E8 / E9 zones.
 
@@ -196,7 +200,7 @@ points (diamonds 9/9, QSAR_fish 6/6, superconductivity 81/81, QSAR-TID-11 1024/1
 2.3e-8 (max absolute error 2.5e-6 on diamonds, prediction sd about 2 300). The grids include both sides of every
 knot, rule threshold, region switch and clip crossing.
 
-E2 and E3 (package code, `explain/_ga2m.py`; tests in `tests/test_explain.py`). Four `HAR_StandardR` fits on
+E2 and E3 (package code, `explain/_ga2m.py`; tests in `tests/test_explain.py`). Four `AR_StandardR` fits on
 the training rows of TabArena-Lite tasks (E3 weight 0.57, 0.045 and 0.034; E2 weight 0.12). On each member,
 the raw terms and the purified terms each add up to the member's own prediction to 1.1e-15 relative (E2 and
 E3, also the members with weight 0). The stack reconstruction equals the deployed prediction (fast and frozen
@@ -205,19 +209,19 @@ predictor, GPU) to 7.6e-13 relative. The purified main effects have mean 0 under
 Cost (CPU, 4 threads, research measurements): load 1 s (QSAR_fish) to 160 s (diamonds Standard + R); one
 `explain_feature` call 0.01 s to 12 s; one grid point of `feature_function` < 1 ms to 0.3 s.
 
-Example: `examples/explain_diamonds.py` fits HAR on the diamonds training rows (GPU) and exports the response
+Example: `examples/explain_diamonds.py` fits AR on the diamonds training rows (GPU) and exports the response
 function of one feature (CPU).
 
 ## What a fit depends on
 
-HAR uses an anytime runner, so the set of fitted members can depend on the machine:
+AR uses an anytime runner, so the set of fitted members can depend on the machine:
 
 - the wall time against the budget;
 - the fp64 speed of the GPU, measured once per machine (it sets the admission and the solver of E3);
 - the VRAM, and the memory budget (`ram_gb`; without one, the RAM of the machine).
 
 None of these inputs holds data or labels. In two full runs on the same laptop, 25 of the 26 fits chose the same
-members, and their RMSE agreed to 1e-7 relative or better. The exception was `HAR_Fast` on `houses`: one member no
+members, and their RMSE agreed to 1e-7 relative or better. The exception was `AR_Fast` on `houses`: one member no
 longer fitted in the 300 s budget, and the RMSE changed by 2.0 %. E3 is fitted on the GPU and is not bitwise
 reproducible.
 
@@ -226,7 +230,7 @@ reproducible.
 Only caches. None holds data or labels.
 
 - Python and numba caches in the `__pycache__` folders of the installed package.
-- Compiled GPU kernels: `HAR_CUBIN_CACHE` if set, else the user cache folder (`adaptive_regressor/cubin`).
+- Compiled GPU kernels: `AR_CUBIN_CACHE` if set, else the user cache folder (`adaptive_regressor/cubin`).
 - The measured GPU speed, one key per machine (`<node name>|cuda:<GPU name>`), in
   `_frozen/core/runs/logs/r28/A/hostbench.json` of the installed package. If that file is read-only, the engine uses
   the stored value of the authors' laptop.

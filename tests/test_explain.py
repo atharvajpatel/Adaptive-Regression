@@ -2,11 +2,11 @@
 
 CPU only (CUDA hidden in the child processes). No fit. The tests need a fitted work dir (a fixture) and, for the
 equivalence test, the research code. Paths come from env vars; a missing path skips the test:
-  HAR_EXPLAIN_FIXTURE   fixture folder with work/ and X_dev.parquet.
+  AR_EXPLAIN_FIXTURE   fixture folder with work/ and X_dev.parquet.
                         Freeze E: the fixture work dir must be a freeze-E fit (member E names); others skip.
-  HAR_EXPLAIN_RESEARCH  folder with har_explain.py and har_feature.py (the research code)
-  HAR_EXPLAIN_HEAVY     extra fixture folders for the equivalence test, separated by ";" (for example diamonds)
-  HAR_EXPLAIN_GA2M      folder with <task>_HAR_StandardR/{work, X_dev.parquet} fixtures that hold E2 / E3
+  AR_EXPLAIN_RESEARCH  folder with har_explain.py and har_feature.py (the research code)
+  AR_EXPLAIN_HEAVY     extra fixture folders for the equivalence test, separated by ";" (for example diamonds)
+  AR_EXPLAIN_GA2M      folder with <task>_AR_StandardR/{work, X_dev.parquet} fixtures that hold E2 / E3
                         members (the GA2M exporter tests; one test set per fixture; freeze-E fits only)
 """
 
@@ -22,10 +22,10 @@ import pytest
 
 _NONE = Path("__no_fixture__")  # no default: without the env vars the fixture tests skip
 FIXTURE = Path(
-    os.environ.get("HAR_EXPLAIN_FIXTURE", _NONE / "fixture")
+    os.environ.get("AR_EXPLAIN_FIXTURE", _NONE / "fixture")
 )
-RESEARCH = Path(os.environ.get("HAR_EXPLAIN_RESEARCH", _NONE / "research"))
-HEAVY = [Path(p) for p in os.environ.get("HAR_EXPLAIN_HEAVY", "").split(";") if p]
+RESEARCH = Path(os.environ.get("AR_EXPLAIN_RESEARCH", _NONE / "research"))
+HEAVY = [Path(p) for p in os.environ.get("AR_EXPLAIN_HEAVY", "").split(";") if p]
 DUMP = Path(__file__).with_name("_explain_dump.py")
 N_ROWS = 20
 TOL = 1e-12
@@ -42,10 +42,10 @@ def _e_names(fixture):
 
 needs_fixture = pytest.mark.skipif(not _e_names(FIXTURE), reason="no fitted freeze-E fixture (member E names)")
 # The research code (har_explain.py) reads the member names before the E rename, and freeze E cannot load a
-# pre-E work dir. So the package-vs-research test cannot run on freeze E. Set HAR_EXPLAIN_RESEARCH_E=1 only with
+# pre-E work dir. So the package-vs-research test cannot run on freeze E. Set AR_EXPLAIN_RESEARCH_E=1 only with
 # research code that reads E names. Freeze E was checked against the freeze-0 package instead (old-vs-new explain
 # on the same fit, member keys mapped).
-RESEARCH_E = os.environ.get("HAR_EXPLAIN_RESEARCH_E") == "1"
+RESEARCH_E = os.environ.get("AR_EXPLAIN_RESEARCH_E") == "1"
 
 
 def _env():
@@ -100,7 +100,7 @@ def test_package_equals_research(tmp_path):
 
 
 @pytest.mark.skipif(
-    not HEAVY or not (RESEARCH / "har_explain.py").is_file() or not RESEARCH_E, reason="HAR_EXPLAIN_HEAVY not set"
+    not HEAVY or not (RESEARCH / "har_explain.py").is_file() or not RESEARCH_E, reason="AR_EXPLAIN_HEAVY not set"
 )
 def test_package_equals_research_heavy(tmp_path):
     for i, fx in enumerate(HEAVY):
@@ -182,8 +182,8 @@ def test_aggregates_are_flagged_non_additive(loaded):
 
 
 # ---------------------------------------------------------------------------------------------- GA2M members (E2, E3)
-GA2M_ROOT = Path(os.environ.get("HAR_EXPLAIN_GA2M", _NONE / "explain_ga2m" / "fixtures"))
-GA2M_FIX = sorted(p for p in GA2M_ROOT.glob("*_HAR_StandardR") if _e_names(p))
+GA2M_ROOT = Path(os.environ.get("AR_EXPLAIN_GA2M", _NONE / "explain_ga2m" / "fixtures"))
+GA2M_FIX = sorted(p for p in GA2M_ROOT.glob("*_StandardR") if _e_names(p))
 GA2M_TOL_STACK = 1e-10  # relative to max |prediction|
 GA2M_TOL_MEMBER = 1e-12  # relative to max |member value|
 
@@ -224,7 +224,7 @@ def ga2m_loaded(request):
     return ex, X, request.param
 
 
-@pytest.mark.skipif(not GA2M_FIX, reason="no E2 / E3 fixture (HAR_EXPLAIN_GA2M)")
+@pytest.mark.skipif(not GA2M_FIX, reason="no E2 / E3 fixture (AR_EXPLAIN_GA2M)")
 def test_ga2m_stack_reconstruction(ga2m_loaded):
     """b0 + all parts + Delta_clip = prediction; each E2 / E3 part: all 2^D subsets = w * member value."""
     ex, X, _ = ga2m_loaded
@@ -236,7 +236,7 @@ def test_ga2m_stack_reconstruction(ga2m_loaded):
             assert _rel(ex.part_sum(p), p["weight"] * p["f"]) <= GA2M_TOL_MEMBER
 
 
-@pytest.mark.skipif(not GA2M_FIX, reason="no E2 / E3 fixture (HAR_EXPLAIN_GA2M)")
+@pytest.mark.skipif(not GA2M_FIX, reason="no E2 / E3 fixture (AR_EXPLAIN_GA2M)")
 def test_ga2m_member_exact(ga2m_loaded):
     """Member level: raw terms and purified terms each sum to the member's own predict (E2: DMember.predict;
     E3: the refit's decision_function with the engine on CPU). Also the zero-weight members of the work dir."""
@@ -271,7 +271,7 @@ def test_ga2m_member_exact(ga2m_loaded):
                 assert abs(float(v.mean())) <= 1e-12 * sc, (aid, S, a)
 
 
-@pytest.mark.skipif(not GA2M_FIX, reason="no E2 / E3 fixture (HAR_EXPLAIN_GA2M)")
+@pytest.mark.skipif(not GA2M_FIX, reason="no E2 / E3 fixture (AR_EXPLAIN_GA2M)")
 @pytest.mark.parametrize("kind", ["purified", "raw"])
 def test_ga2m_all_named_subsets_sum_to_score(ga2m_loaded, kind):
     ex, X, _ = ga2m_loaded
@@ -285,7 +285,7 @@ def test_ga2m_all_named_subsets_sum_to_score(ga2m_loaded, kind):
     assert _rel(tot, ev["score"] - ev["b0"]) <= GA2M_TOL_STACK
 
 
-@pytest.mark.skipif(not GA2M_FIX, reason="no E2 / E3 fixture (HAR_EXPLAIN_GA2M)")
+@pytest.mark.skipif(not GA2M_FIX, reason="no E2 / E3 fixture (AR_EXPLAIN_GA2M)")
 def test_ga2m_feature_identity_and_export(ga2m_loaded):
     """View 3 identity s(x) - C_a(x) = E_{mu_a} s(x'_a, x_-a) (no region member in these fixtures), and the JSON
     export of one feature."""

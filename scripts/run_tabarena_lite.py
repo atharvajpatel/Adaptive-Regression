@@ -1,9 +1,9 @@
-"""Run HAR on the 13 regression tasks of TabArena-Lite with the official TabArena pipeline.
+"""Run Adaptive Regression (AR) on the 13 regression tasks of TabArena-Lite with the official TabArena pipeline.
 
     python -P scripts/run_tabarena_lite.py --out output/lite                   # both entries
-    python -P scripts/run_tabarena_lite.py --out output/lite --entries HAR_Fast
+    python -P scripts/run_tabarena_lite.py --out output/lite --entries AR_Fast
 
-Needs one CUDA GPU and a TabArena install that holds the HAR system (``tabarena/systems/har``). The defaults are
+Needs one CUDA GPU and a TabArena install that holds the AR system (``tabarena/systems/adaptive_regression``). The defaults are
 the resources of the reported run: 3 600 s, 8 CPU threads, 1 GPU and 12 GB of RAM per fit. A second start skips the
 finished jobs. Both entries took 3.2 h of fit time on an RTX 5070 Laptop GPU.
 """
@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-ENTRIES = ("HAR_StandardR", "HAR_Fast")
+ENTRIES = ("AR_StandardR", "AR_Fast")
 
 
 def main() -> None:

@@ -5,7 +5,7 @@ Port: the numeric code is a text copy. Changes: the import of the core module, a
 (rule_conditions_raw, make_grid: copies of the functions of the research script export_feature.py).
 
 API (a = one ORIGINAL input feature; x = raw rows as for predict):
-  FA = FeatureAPI(HARExplainer(work))
+  FA = FeatureAPI(ARExplainer(work))
   FA.evaluate(X)                        exact deployed predictor from the stored coefficients: member values,
                                         active region per piecewise (region) member, score, clip, prediction.
   FA.explain_subset(X, S, kind)         one named subset S. kind "purified" (mu-centred Hoeffding term) or "raw"

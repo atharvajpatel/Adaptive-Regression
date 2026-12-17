@@ -1,4 +1,7 @@
-"""adaptive-regressor: the frozen HAR regression engine (TabArena entries HAR_StandardR and HAR_Fast).
+"""adaptive-regressor: the engine of Adaptive Regression (AR), TabArena entries AR_StandardR and AR_Fast.
+
+Inside the engine, the names ``har``, ``har35`` and ``HAR35Predictor`` refer to Highly Adaptive Ridge (HAR), the kernel
+component of the method. They are part of the benchmarked code and of the fitted files, so they stay as they are.
 
 The engine code is in ``_frozen/``. It is a byte-for-byte copy of the code that the frozen fit and predict paths
 execute (found with a module trace of real fits); only listed path edits differ. The folder mirrors the original
@@ -6,17 +9,17 @@ project layout, because the engine finds its cost tables and helper packages fro
 
 Public helpers:
 
-* ``HAR_ROOT`` -- the engine root (``cfg["har_root"]`` of a fit).
+* ``AR_ROOT`` -- the engine root (``cfg["har_root"]`` of a fit).
 * ``ENGINE_FILE`` -- the engine script. A fit runs it as ``python -u ENGINE_FILE fit <work_dir>`` in the SAME
   interpreter (``sys.executable``); the engine starts its own child processes from there.
 * ``load_predictor(work_dir, predictor=None)`` -- the inductive predictor of a finished work dir, in this
   process. ``predictor="fast"`` (default) = ``FastHAR35Predictor`` (freeze addendum A1: exact numeric kernels in
   ``_fast/``, same predictions bit for bit on the same batch); ``predictor="frozen"`` = the frozen
-  ``HAR35Predictor``. The env var ``HAR_PREDICTOR`` sets the default.
+  ``HAR35Predictor``. The env var ``AR_PREDICTOR`` sets the default.
 * ``check_install()`` -- sha256 check of every engine file; raises on a missing or changed file.
 
 Cubin cache (fast predictor): NVRTC CUBIN files are cached on disk, keyed by sha256 of torch / CUDA / compute
-capability / NVRTC version / flags / kernel source. Directory: ``HAR_CUBIN_CACHE`` if set, else the user cache
+capability / NVRTC version / flags / kernel source. Directory: ``AR_CUBIN_CACHE`` if set, else the user cache
 folder (``$XDG_CACHE_HOME`` or ``~/.cache`` on Linux, ``%LOCALAPPDATA%`` on Windows) ``/adaptive_regressor/cubin``,
 else a folder in the temp dir. When no folder is writable the cache is off (compile in memory, as frozen).
 
@@ -30,11 +33,11 @@ import os
 import sys
 from pathlib import Path
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 _FROZEN = Path(__file__).resolve().parent / "_frozen"
-HAR_ROOT = _FROZEN / "core"
-ENGINE_HOME = HAR_ROOT / "integration" / "tabarena_har35"
+AR_ROOT = _FROZEN / "core"
+ENGINE_HOME = AR_ROOT / "integration" / "tabarena_har35"
 ENGINE_FILE = ENGINE_HOME / "har35" / "engine.py"
 FAST_HOME = Path(__file__).resolve().parent / "_fast"
 PREDICTORS = ("fast", "frozen")
@@ -124,7 +127,7 @@ def cubin_cache_dir() -> str | None:
     """The writable cubin cache folder (see the module docstring), or None (cache off)."""
     import tempfile
 
-    env = os.environ.get("HAR_CUBIN_CACHE")
+    env = os.environ.get("AR_CUBIN_CACHE")
     if env:
         return env if _writable(Path(env)) else None
     if sys.platform == "win32":
@@ -183,7 +186,7 @@ def load_predictor(work_dir: str, predictor: str | None = None, opts: dict | Non
     The member files hold CUDA tensors when the fit used a GPU, so a GPU fit needs a CUDA device here too.
     The engine root goes on ``sys.path`` (the member pickles name the engine modules).
     """
-    predictor = predictor or os.environ.get("HAR_PREDICTOR", "fast")
+    predictor = predictor or os.environ.get("AR_PREDICTOR", "fast")
     if predictor not in PREDICTORS:
         msg = f"adaptive-regressor: predictor must be one of {PREDICTORS}, not {predictor!r}"
         raise ValueError(msg)
@@ -203,26 +206,26 @@ def _load(work_dir: str, predictor: str, opts: dict | None):
     if predictor == "frozen":
         from har35.engine import HAR35Predictor
 
-        return HAR35Predictor(str(work_dir), str(HAR_ROOT))
+        return HAR35Predictor(str(work_dir), str(AR_ROOT))
     o = dict(opts or {})
     cache = cubin_cache_dir()
     if cache is None:
         o["cubin_cache"] = False
     elif "fastkern" not in sys.modules:
-        # fastkern reads HAR_CUBIN_CACHE once, at import
+        # The engine module fastkern reads the folder once, at import, from its own variable HAR_CUBIN_CACHE.
         os.environ["HAR_CUBIN_CACHE"] = cache
     if str(FAST_HOME) not in sys.path:
         sys.path.insert(0, str(FAST_HOME))
     from fastpred import FastHAR35Predictor
 
-    return FastHAR35Predictor(str(work_dir), str(HAR_ROOT), o)
+    return FastHAR35Predictor(str(work_dir), str(AR_ROOT), o)
 
 
 __all__ = [
+    "AR_ROOT",
     "ENGINE_FILE",
     "ENGINE_HOME",
     "FAST_HOME",
-    "HAR_ROOT",
     "INSTALL_ERROR_MARKERS",
     "PREDICTORS",
     "__version__",

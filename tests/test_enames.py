@@ -9,7 +9,7 @@ _P = Path(__file__).resolve().parents[1] / "src" / "adaptive_regressor" / "_froz
 if not _P.is_file():
     import adaptive_regressor
 
-    _P = adaptive_regressor.HAR_ROOT / "halmodel" / "enames.py"
+    _P = adaptive_regressor.AR_ROOT / "halmodel" / "enames.py"
 _spec = importlib.util.spec_from_file_location("enames", _P)
 EN = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(EN)

@@ -1,4 +1,4 @@
-r"""Exact export of the GA2M members of HAR: E2 (additive splines) and E3 (main effects + pairs).
+r"""Exact export of the GA2M members of AR: E2 (additive splines) and E3 (main effects + pairs).
 
 This module only reads the fitted member objects. It does not change them and it does not call their engine code
 (the E3 engine can hold CUDA tensors; here every number is a numpy array on CPU).
@@ -26,7 +26,7 @@ Views (same conventions as the other members; see adaptive_regressor.explain):
   raw       F^raw_S = the member's own component export, summed over the models with their alpha (E2: the
             fold mean of the engine's purified components; E3: the engine's components). intercept = sum alpha c_k.
             The sum over all S is the member value.
-  purified  mu = product of the empirical marginals of the HAR training rows (data.pkl X), the same mu as all other
+  purified  mu = product of the empirical marginals of the AR training rows (data.pkl X), the same mu as all other
             members. With wbar_l = E_mu B_l (mean basis vector over the training rows, through the same input map):
                 T x_l B_l = sum over U subset of the modes of T x_{l in U} (B_l - wbar_l) x_{l not in U} wbar_l.
             The term with mode set U has mean 0 under mu in each variable of U, so it is a part of F_U. This

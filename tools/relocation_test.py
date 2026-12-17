@@ -27,8 +27,8 @@ import sys
 from pathlib import Path
 
 # Depth 8 (the default) gives member paths up to 260 characters under C:\Users\Public: one over the Windows
-# MAX_PATH limit (259) when LongPathsEnabled is 0. HAR_RELOC_DEPTH sets a smaller depth.
-DEEP = Path(*[f"lvl{i:02d}_relocated" for i in range(int(os.environ.get("HAR_RELOC_DEPTH", "8")))])
+# MAX_PATH limit (259) when LongPathsEnabled is 0. AR_RELOC_DEPTH sets a smaller depth.
+DEEP = Path(*[f"lvl{i:02d}_relocated" for i in range(int(os.environ.get("AR_RELOC_DEPTH", "8")))])
 
 
 def copy_predict_files(src_work: Path, dst_work: Path):

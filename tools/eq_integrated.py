@@ -8,7 +8,7 @@ the same fitted work dir, and compare them on the SAME batch, bit for bit:
   full (X_pred), 1 row (row 0), 1000 rows resampled with replacement (seed 0), full shuffled (seed 1),
   repeat call (full again, each predictor's second call).
 Also: frozen full vs ref_pred.npy and frozen 1 row vs ref_1row.npy (the fixture build, frozen wrapper);
-the TabArena wrapper path (HARSystemModel.pre_predict + predict, predictor "fast") vs frozen; pickling the wrapper
+the TabArena wrapper path (AdaptiveRegressionSystemModel.pre_predict + predict, predictor "fast") vs frozen; pickling the wrapper
 while its predictor is live (the predictor must not be in the pickle). Times: init (load), first and warm full call.
 The frozen predictor runs first in each process (the cold call); the fast first call follows in a warm CUDA
 context, so it is not a cold-process time (see REPORT_numeric.md section 2 for cold processes).
@@ -23,7 +23,7 @@ Two kinds of checks:
     reductions round differently, so these rows can differ in the last bits. Tolerance:
         max |pred - ref| <= REF_RTOL * max(1, max |ref|),   REF_RTOL = 1e-8   (relative to the target scale).
     A row is reported "bitwise" or "within tol" (max abs, max elementwise rel, max abs / scale), or "FAIL".
-    --strict-ref (or env HAR_EQ_STRICT_REF=1) requires the reference rows to be bitwise too: use it for runs on
+    --strict-ref (or env AR_EQ_STRICT_REF=1) requires the reference rows to be bitwise too: use it for runs on
     the machine that made the references.
 Exit code 0 only when every in-process check is bitwise and every reference row passes (bitwise or within tol).
 Reads no label of X_pred (none is stored).
@@ -45,7 +45,7 @@ import numpy as np
 import pandas as pd
 
 REF_RTOL = 1e-8
-STRICT_REF = os.environ.get("HAR_EQ_STRICT_REF") == "1"
+STRICT_REF = os.environ.get("AR_EQ_STRICT_REF") == "1"
 
 
 def same(a, b):
@@ -106,9 +106,9 @@ def main(fx_root, out, only=None, strict_ref=STRICT_REF):
                numpy=np.__version__, pandas=pd.__version__, files_checked=H.check_install(),
                cubin_cache=H.cubin_cache_dir())
     try:
-        from tabarena.systems.har.system import HARSystemModel
+        from tabarena.systems.adaptive_regression.system import AdaptiveRegressionSystemModel
     except ImportError:
-        HARSystemModel = None
+        AdaptiveRegressionSystemModel = None
     res = dict(env=env, fixtures={}, ref_rtol=REF_RTOL, strict_ref=bool(strict_ref))
     all_ok = True
     for d in sorted(p for p in fx_root.iterdir() if (p / "fixture.json").exists()):
@@ -162,11 +162,11 @@ def main(fx_root, out, only=None, strict_ref=STRICT_REF):
                 "fast_vs_ref_pred": near_ref(out_fa["full"], np.load(d / "ref_pred.npy"), strict_ref),
                 "fast_row1_vs_ref_1row": near_ref(out_fa["row1"], np.load(d / "ref_1row.npy"), strict_ref)}
         cmp["fast_repeat_vs_fast_first"] = same(out_fa["repeat"], out_fa["full"])
-        if HARSystemModel is not None:
+        if AdaptiveRegressionSystemModel is not None:
             fx = json.loads((d / "fixture.json").read_text())
-            m = HARSystemModel(problem_type="regression", eval_metric=None,
-                               tier="fast" if fx["entry"] == "HAR_Fast" else "standard",
-                               rules=fx["entry"] == "HAR_StandardR", predictor="fast")
+            m = AdaptiveRegressionSystemModel(problem_type="regression", eval_metric=None,
+                               tier="fast" if fx["entry"].endswith("_Fast") else "standard",
+                               rules=fx["entry"].endswith("_StandardR"), predictor="fast")
             m._work, m._own_work = work, False
             m.pre_predict()
             live = m._predictor is not None

@@ -1,8 +1,8 @@
-r"""Example: fit HAR on the diamonds TRAINING rows, then export the exact risk-score function of one feature.
+r"""Example: fit Adaptive Regression (AR) on the diamonds TRAINING rows, then export the exact risk-score function of one feature.
 
 Two steps. Run them in separate processes.
 
-1. fit (needs one CUDA GPU): read the diamonds data, keep the rows of the training split only, and fit HAR
+1. fit (needs one CUDA GPU): read the diamonds data, keep the rows of the training split only, and fit AR
    (default: the Fast tier, 300 s budget) with the packaged engine.
 
        python explain_diamonds.py fit --data <folder> --work <work_dir>
@@ -47,7 +47,7 @@ def cmd_fit(a):
     X.columns = [str(c) for c in X.columns]
     X.to_parquet(os.path.join(a.work, "X.parquet"))
     np.save(os.path.join(a.work, "y.npy"), y)
-    # fit_config.json: the same keys and defaults as the TabArena wrapper (tabarena/systems/har/system.py)
+    # fit_config.json: the same keys and defaults as the TabArena wrapper (tabarena/systems/adaptive_regression/system.py)
     t0 = time.time()
     budget = 300.0 if a.tier == "fast" else 3600.0
     margin = max(10.0, 0.04 * budget)
@@ -72,7 +72,7 @@ def cmd_fit(a):
         "ram_gb": float(a.ram_gb),
         "seed": 0,
         "n_folds": 5,
-        "har_root": str(A.HAR_ROOT),
+        "har_root": str(A.AR_ROOT),
     }
     with open(os.path.join(a.work, "fit_config.json"), "w") as f:
         json.dump(cfg, f, indent=1)

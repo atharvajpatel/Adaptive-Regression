@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "adaptive-regressor"
-version = "0.1.0"
-description = "HAR: an interpretable kernel Super Learner for tabular regression."
+version = "0.1.1"
+description = "Adaptive Regression (AR): an interpretable kernel Super Learner for tabular regression."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
